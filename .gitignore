@@ -57,6 +57,14 @@
 !/Assets/**/*.tss
 !/Assets/**/*.tss.meta
 
+# Original UI artwork and Unity import settings.
+!/Assets/UI/**/*.png
+!/Assets/UI/**/*.png.meta
+!/Assets/UI/**/*.jpg
+!/Assets/UI/**/*.jpg.meta
+!/Assets/UI/**/*.jpeg
+!/Assets/UI/**/*.jpeg.meta
+
 # ScriptableObject data in the project's own data and settings folders.
 !/Assets/Dialogue/Characters/**/*.asset
 !/Assets/Dialogue/Characters/**/*.asset.meta
