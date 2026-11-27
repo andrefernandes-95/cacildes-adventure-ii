@@ -19,6 +19,8 @@ namespace AF
         [Header("Dependencies")]
         [SerializeField] PlayerLocomotion playerLocomotion;
         [SerializeField] ThirdPersonCamera thirdPersonCamera;
+
+        [Header("Optional References")]
         [SerializeField] DialogueController dialogue;
 
         [Header("Input Actions")]
@@ -26,8 +28,6 @@ namespace AF
         InputAction toggleAction;
 
         bool isOpen;
-        public bool IsOpen => isOpen;
-        public bool IsGameplayInputBlocked => isOpen || (dialogue != null && dialogue.BlocksGameplayInput);
 
         MenuNavbar menuNavbar;
         MenuPage currentPage = MenuPage.Equipment;
@@ -43,6 +43,31 @@ namespace AF
         bool previousPlayerLocomotionEnabled;
         bool previousThirdPersonCameraEnabled;
 
+        public bool IsOpen
+        {
+            get
+            {
+                return isOpen;
+            }
+        }
+
+        public bool IsGameplayInputBlocked
+        {
+            get
+            {
+                if (isOpen)
+                {
+                    return true;
+                }
+
+                return dialogue != null && dialogue.BlocksGameplayInput;
+            }
+        }
+
+        internal void SetDialogueController(DialogueController controller)
+        {
+            dialogue = controller;
+        }
 
         void OnEnable()
         {
@@ -94,7 +119,9 @@ namespace AF
         void OnToggleMenu(InputAction.CallbackContext context)
         {
             if (dialogue != null && dialogue.BlocksGameplayInput)
+            {
                 return;
+            }
 
             if (isOpen)
             {

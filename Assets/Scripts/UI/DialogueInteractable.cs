@@ -6,19 +6,66 @@ namespace AF
     [DisallowMultipleComponent]
     public sealed class DialogueInteractable : MonoBehaviour, IInteractable
     {
-        [SerializeField] DialogueController dialogue;
+        [Header("Required References")]
         [SerializeField] InkFile story;
+
+        [Header("Settings")]
         [SerializeField] string entryKnot;
-        [SerializeField] string promptText = "Conversar";
+        [SerializeField] string promptText = "Talk";
+
+        [Header("Optional References")]
+        [Tooltip("Uses a dialogue controller from the scene if left empty.")]
+        [SerializeField] DialogueController dialogue;
+        [Tooltip("Uses this object's position if left empty.")]
         [SerializeField] Transform interactionPoint;
 
-        public bool CanInteract => isActiveAndEnabled && dialogue != null && dialogue.isActiveAndEnabled &&
-            !dialogue.BlocksGameplayInput && story != null && story.isCompiled;
+        void Awake()
+        {
+            if (dialogue == null)
+            {
+                dialogue = FindFirstObjectByType<DialogueController>();
+            }
+        }
 
-        public Vector3 InteractionPosition => interactionPoint != null ? interactionPoint.position : transform.position;
+        public bool CanInteract
+        {
+            get
+            {
+                if (!isActiveAndEnabled || dialogue == null)
+                {
+                    return false;
+                }
 
-        public string GetPromptText() => $"E) {promptText}";
+                if (!dialogue.isActiveAndEnabled || dialogue.BlocksGameplayInput)
+                {
+                    return false;
+                }
 
-        public bool TryInteract(GameObject actor) => CanInteract && dialogue.TryStart(story, entryKnot);
+                return story != null && story.isCompiled;
+            }
+        }
+
+        public Vector3 InteractionPosition
+        {
+            get
+            {
+                return interactionPoint != null ? interactionPoint.position : transform.position;
+            }
+        }
+
+        public string GetPromptText()
+        {
+            return $"E) {promptText}";
+        }
+
+        public bool TryInteract(GameObject actor)
+        {
+            if (!CanInteract)
+            {
+                return false;
+            }
+
+            return dialogue.TryStart(story, entryKnot);
+        }
     }
 }

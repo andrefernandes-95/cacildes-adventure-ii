@@ -1,4 +1,5 @@
-:root {
+:root,
+.game-ui-font {
     -unity-font: url("project://database/Assets/Font/Redaction-Regular.ttf?fileID=12800000&guid=ae9cda93739da4d42a092851da4e4fb4&type=3#Redaction-Regular");
 }
 

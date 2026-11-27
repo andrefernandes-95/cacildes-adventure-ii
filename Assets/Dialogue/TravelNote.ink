@@ -1,15 +1,25 @@
-# speaker: Cacildes
-# portrait: cacildes
-Uma nota de viagem… Alguém passou por aqui antes de mim.
+# speaker: cacildes
+A travel note… Someone came through here before me.
 
-* [Ler a nota]
-    # speaker: Nota de viagem
-    # portrait: none
-    Se procuras as ruínas, segue o caminho até à torre. Mantém-te longe da água depois do anoitecer.
-    # speaker: Cacildes
-    # portrait: cacildes
-    A torre, então. Ao menos já sei por onde começar.
+* [Read the note]
+    # background: castle
+    # left: alcino, balbino
+    # right: hugo, king
+    # speaker: king
+    If you seek the ruins, follow the road to the tower.
+    # speaker: alcino
+    Keep to the road. The shore is dangerous after dark.
+    # speaker: balbino
+    I'll keep an eye on the trail.
+    # speaker: hugo
+    Then I'll stick close to you.
+    # background: none
+    # left:
+    # right:
+    # speaker: cacildes
+    # emote: HAPPY
+    The tower, then. At least I know where to start.
     -> END
-* [Deixar a nota onde está]
-    Fica aqui. Talvez dê jeito a quem vier a seguir.
+* [Leave the note]
+    I'll leave it here. It might help whoever comes next.
     -> END

@@ -2,6 +2,7 @@
 # stays local, including Unity caches, IDE files, builds and Asset Store exports.
 /*
 !/.gitignore
+!/AGENTS.md
 !/Assets/
 !/Packages/
 !/ProjectSettings/
@@ -57,6 +58,10 @@
 !/Assets/**/*.tss.meta
 
 # ScriptableObject data in the project's own data and settings folders.
+!/Assets/Dialogue/Characters/**/*.asset
+!/Assets/Dialogue/Characters/**/*.asset.meta
+!/Assets/Dialogue/Resources/DialoguePresentation.asset
+!/Assets/Dialogue/Resources/DialoguePresentation.asset.meta
 !/Assets/Items/**/*.asset
 !/Assets/Items/**/*.asset.meta
 !/Assets/Audio/**/*.asset

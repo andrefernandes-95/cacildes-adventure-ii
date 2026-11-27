@@ -11,32 +11,30 @@ namespace AF
     [RequireComponent(typeof(PanelRenderer))]
     public sealed class DialogueController : MonoBehaviour
     {
-        [Serializable]
-        struct Portrait
-        {
-            public string id;
-            public Texture2D image;
-        }
+        const string EnteringPortraitClass = "dialogue-portrait--entering";
 
+        [Header("Optional References")]
         [SerializeField] MenuController menuController;
         [SerializeField] PlayerLocomotion playerLocomotion;
         [SerializeField] ThirdPersonCamera thirdPersonCamera;
         [SerializeField] HealthModule playerHealth;
-        [SerializeField] Portrait[] portraits = Array.Empty<Portrait>();
+        [SerializeField] DialogueCharacter[] characters = Array.Empty<DialogueCharacter>();
+        [Tooltip("Uses the shared dialogue presentation if left empty.")]
+        [SerializeField] DialoguePresentation presentation;
 
         PanelRenderer panelRenderer;
         VisualElement overlay;
-        Image portrait;
+        VisualElement backdrop;
+        VisualElement[] portraits;
         Label speakerLabel;
         Label lineLabel;
         ScrollView lineScroll;
         ScrollView choices;
         Button continueButton;
-        Button closeButton;
+        Button skipButton;
 
         Story story;
-        string speaker;
-        string portraitId;
+        DialogueStage stage;
         string line;
         int closedFrame = -1;
         CursorLockMode previousCursorLock;
@@ -44,8 +42,31 @@ namespace AF
         bool previousMovement;
         bool previousCamera;
 
-        public bool IsOpen => story != null;
-        public bool BlocksGameplayInput => IsOpen || Time.frameCount == closedFrame;
+        internal event Action Closed;
+
+        internal bool IsReady
+        {
+            get
+            {
+                return overlay != null;
+            }
+        }
+
+        public bool IsOpen
+        {
+            get
+            {
+                return story != null;
+            }
+        }
+
+        public bool BlocksGameplayInput
+        {
+            get
+            {
+                return IsOpen || Time.frameCount == closedFrame;
+            }
+        }
 
         void OnEnable()
         {
@@ -53,45 +74,82 @@ namespace AF
             panelRenderer.RegisterUIReloadCallback(OnUIReload);
 
             if (playerHealth != null)
+            {
                 playerHealth.onDeath += Close;
+            }
         }
 
         void OnDisable()
         {
-            Close();
+            Dismiss();
             panelRenderer.UnregisterUIReloadCallback(OnUIReload);
             UnbindUI();
 
             if (playerHealth != null)
+            {
                 playerHealth.onDeath -= Close;
+            }
         }
 
         void Update()
         {
             if (IsOpen && Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+            {
                 Close();
+            }
         }
 
         public bool TryStart(InkFile inkFile, string knot = null)
         {
-            if (!isActiveAndEnabled || BlocksGameplayInput || overlay == null ||
-                menuController == null || playerLocomotion == null || thirdPersonCamera == null ||
-                menuController.IsOpen || (playerHealth != null && playerHealth.IsDead) ||
-                inkFile == null || !inkFile.isCompiled)
+            if (!isActiveAndEnabled || !IsReady)
+            {
                 return false;
+            }
+
+            if (BlocksGameplayInput)
+            {
+                return false;
+            }
+
+            if (menuController != null && menuController.IsGameplayInputBlocked)
+            {
+                return false;
+            }
+
+            if (playerHealth != null && playerHealth.IsDead)
+            {
+                return false;
+            }
+
+            if (inkFile == null || !inkFile.isCompiled)
+            {
+                return false;
+            }
 
             try
             {
                 var newStory = new Story(inkFile.storyJson);
                 if (!string.IsNullOrWhiteSpace(knot))
+                {
                     newStory.ChoosePathString(knot.Trim());
+                }
 
-                speaker = string.Empty;
-                portraitId = string.Empty;
+                if (presentation == null)
+                {
+                    presentation = Resources.Load<DialoguePresentation>("DialoguePresentation");
+                }
+
+                stage = new DialogueStage(characters, presentation);
                 line = string.Empty;
                 story = newStory;
+
+                if (menuController != null)
+                {
+                    menuController.SetDialogueController(this);
+                }
+
                 LockControls();
-                Advance();
+                Step();
                 return IsOpen;
             }
             catch (Exception exception)
@@ -103,48 +161,105 @@ namespace AF
 
         public void Close()
         {
+            if (Dismiss())
+            {
+                Closed?.Invoke();
+            }
+        }
+
+        bool Dismiss()
+        {
             if (!IsOpen)
-                return;
+            {
+                return false;
+            }
 
             story = null;
+            stage = null;
             closedFrame = Time.frameCount;
-            playerLocomotion.SetIsEnabled(previousMovement);
-            thirdPersonCamera.SetIsEnabled(previousCamera);
+
+            if (playerLocomotion != null)
+            {
+                playerLocomotion.SetIsEnabled(previousMovement);
+            }
+
+            if (thirdPersonCamera != null)
+            {
+                thirdPersonCamera.SetIsEnabled(previousCamera);
+            }
+
             Cursor.lockState = previousCursorLock;
             Cursor.visible = previousCursorVisibility;
 
             if (overlay != null)
+            {
                 overlay.style.display = DisplayStyle.None;
+            }
+
+            return true;
         }
 
         void LockControls()
         {
-            previousMovement = playerLocomotion.IsEnabled;
-            previousCamera = thirdPersonCamera.IsEnabled;
             previousCursorLock = Cursor.lockState;
             previousCursorVisibility = Cursor.visible;
 
-            playerLocomotion.SetIsEnabled(false);
-            thirdPersonCamera.SetIsEnabled(false);
+            if (playerLocomotion != null)
+            {
+                previousMovement = playerLocomotion.IsEnabled;
+                playerLocomotion.SetIsEnabled(false);
+            }
+
+            if (thirdPersonCamera != null)
+            {
+                previousCamera = thirdPersonCamera.IsEnabled;
+                thirdPersonCamera.SetIsEnabled(false);
+            }
+
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
 
-        void Advance()
+        void OnContinue()
         {
             if (!IsOpen)
+            {
                 return;
+            }
+
+            if (choices.childCount > 0)
+            {
+                choices[0].Focus();
+                return;
+            }
+
+            Step();
+        }
+
+        void Step(int? choiceIndex = null)
+        {
+            if (!IsOpen)
+            {
+                return;
+            }
 
             try
             {
+                if (choiceIndex.HasValue)
+                {
+                    story.ChooseChoiceIndex(choiceIndex.Value);
+                    line = string.Empty;
+                }
+
                 while (story.canContinue)
                 {
                     string nextLine = story.Continue().Trim();
-                    foreach (string tag in story.currentTags)
-                        ReadTag(tag);
+                    stage.ApplyTags(story.currentTags);
 
                     if (nextLine.Length == 0)
+                    {
                         continue;
+                    }
 
                     line = nextLine;
                     Render();
@@ -152,82 +267,65 @@ namespace AF
                 }
 
                 if (story.currentChoices.Count > 0)
+                {
                     Render();
-                else
-                    Close();
+                    return;
+                }
+
+                Close();
             }
             catch (Exception exception)
             {
                 HandleStoryError(exception);
             }
-        }
-
-        void Choose(int index, Story displayedStory)
-        {
-            if (story != displayedStory || story.canContinue)
-                return;
-
-            try
-            {
-                story.ChooseChoiceIndex(index);
-                line = string.Empty;
-                Advance();
-            }
-            catch (Exception exception)
-            {
-                HandleStoryError(exception);
-            }
-        }
-
-        void ReadTag(string tag)
-        {
-            int separator = tag.IndexOf(':');
-            if (separator < 0)
-                return;
-
-            string key = tag.Substring(0, separator).Trim();
-            string value = tag.Substring(separator + 1).Trim();
-
-            if (key.Equals("speaker", StringComparison.OrdinalIgnoreCase))
-                speaker = value;
-            else if (key.Equals("portrait", StringComparison.OrdinalIgnoreCase))
-                portraitId = value;
         }
 
         void OnUIReload(PanelRenderer renderer, VisualElement root, int version)
         {
             VisualElement newOverlay = root.Q("DialogueOverlay");
             if (newOverlay == null || newOverlay == overlay)
+            {
                 return;
+            }
 
             UnbindUI();
             root.pickingMode = PickingMode.Ignore;
             overlay = newOverlay;
             overlay.RegisterCallback<NavigationCancelEvent>(OnCancel);
-            portrait = overlay.Q<Image>("DialoguePortrait");
-            portrait.scaleMode = ScaleMode.ScaleToFit;
+            backdrop = overlay.Q("DialogueBackdrop");
+            portraits = new VisualElement[DialogueStage.SlotCount];
+
+            for (int i = 0; i < portraits.Length; i++)
+            {
+                portraits[i] = overlay.Q($"DialoguePortrait{i}");
+            }
+
             speakerLabel = overlay.Q<Label>("DialogueSpeaker");
             lineLabel = overlay.Q<Label>("DialogueLine");
             lineScroll = overlay.Q<ScrollView>("DialogueLineScroll");
             choices = overlay.Q<ScrollView>("DialogueChoices");
             continueButton = overlay.Q<Button>("DialogueContinue");
-            closeButton = overlay.Q<Button>("DialogueClose");
-            continueButton.clicked += Advance;
-            closeButton.clicked += Close;
+            skipButton = overlay.Q<Button>("DialogueSkip");
+            continueButton.clicked += OnContinue;
+            skipButton.clicked += Close;
 
             overlay.style.display = IsOpen ? DisplayStyle.Flex : DisplayStyle.None;
             if (IsOpen)
+            {
                 Render();
+            }
         }
 
         void UnbindUI()
         {
             if (overlay == null)
+            {
                 return;
+            }
 
             overlay.UnregisterCallback<NavigationCancelEvent>(OnCancel);
-            continueButton.clicked -= Advance;
-            closeButton.clicked -= Close;
+            continueButton.clicked -= OnContinue;
+            skipButton.clicked -= Close;
             choices.Clear();
             overlay = null;
         }
@@ -235,7 +333,9 @@ namespace AF
         void OnCancel(NavigationCancelEvent evt)
         {
             if (!IsOpen)
+            {
                 return;
+            }
 
             evt.StopPropagation();
             Close();
@@ -244,59 +344,106 @@ namespace AF
         void Render()
         {
             if (overlay == null)
+            {
                 return;
+            }
 
+            bool opening = overlay.style.display == DisplayStyle.None;
             overlay.style.display = DisplayStyle.Flex;
-            speakerLabel.text = speaker;
-            speakerLabel.style.display = string.IsNullOrEmpty(speaker) ? DisplayStyle.None : DisplayStyle.Flex;
+            speakerLabel.text = stage.SpeakerName;
+            speakerLabel.style.display = string.IsNullOrEmpty(stage.SpeakerName) ? DisplayStyle.None : DisplayStyle.Flex;
             lineLabel.text = line;
             lineScroll.style.display = string.IsNullOrEmpty(line) ? DisplayStyle.None : DisplayStyle.Flex;
             lineScroll.scrollOffset = Vector2.zero;
-            portrait.image = FindPortrait();
-            portrait.style.display = portrait.image == null ? DisplayStyle.None : DisplayStyle.Flex;
+            RenderStage(opening);
 
             choices.Clear();
             choices.scrollOffset = Vector2.zero;
-            bool hasChoices = !story.canContinue && story.currentChoices.Count > 0;
+            bool canContinue = story.canContinue;
+            bool hasChoices = !canContinue && story.currentChoices.Count > 0;
             choices.style.display = hasChoices ? DisplayStyle.Flex : DisplayStyle.None;
-            continueButton.style.display = hasChoices ? DisplayStyle.None : DisplayStyle.Flex;
-            continueButton.text = story.canContinue ? "Continuar" : "Terminar";
+            continueButton.text = canContinue || hasChoices ? "Continue" : "Finish";
 
-            Button firstButton = hasChoices ? null : continueButton;
             if (hasChoices)
             {
-                Story displayedStory = story;
                 foreach (Choice choice in story.currentChoices)
                 {
                     int index = choice.index;
-                    var button = new Button(() => Choose(index, displayedStory)) { text = choice.text };
+                    var button = new Button(() =>
+                    {
+                        Step(index);
+                    });
+                    button.text = choice.text;
                     button.AddToClassList("dialogue-choice");
+                    button.AddToClassList("game-ui-font");
                     choices.Add(button);
-                    firstButton ??= button;
                 }
             }
 
-            firstButton?.schedule.Execute(() => firstButton.Focus());
+            Button buttonToFocus = continueButton;
+            buttonToFocus.schedule.Execute(() =>
+            {
+                if (!IsOpen || overlay == null)
+                {
+                    return;
+                }
+
+                if (continueButton != buttonToFocus)
+                {
+                    return;
+                }
+
+                buttonToFocus.Focus();
+            });
         }
 
-        Texture2D FindPortrait()
+        void RenderStage(bool opening)
         {
-            if (string.IsNullOrEmpty(portraitId) || portraitId.Equals("none", StringComparison.OrdinalIgnoreCase))
-                return null;
-
-            foreach (Portrait candidate in portraits)
+            SetImage(backdrop, stage.Background);
+            for (int i = 0; i < portraits.Length; i++)
             {
-                if (string.Equals(candidate.id, portraitId, StringComparison.OrdinalIgnoreCase))
-                    return candidate.image;
-            }
+                DialogueCharacter character = stage.CharacterAt(i);
+                VisualElement slot = portraits[i];
+                Texture2D image = stage.PortraitFor(character);
+                SetImage(slot, image);
+                slot.EnableInClassList("dialogue-portrait--listener", character != stage.Speaker);
 
-            return null;
+                if (image == null)
+                {
+                    slot.userData = null;
+                    slot.RemoveFromClassList(EnteringPortraitClass);
+                    continue;
+                }
+
+                bool sameCharacter = ReferenceEquals(slot.userData, character);
+                slot.userData = character;
+
+                if (!opening && sameCharacter)
+                {
+                    continue;
+                }
+
+                slot.AddToClassList(EnteringPortraitClass);
+                slot.schedule.Execute(() =>
+                {
+                    if (ReferenceEquals(slot.userData, character))
+                    {
+                        slot.RemoveFromClassList(EnteringPortraitClass);
+                    }
+                }).StartingIn(35);
+            }
+        }
+
+        static void SetImage(VisualElement element, Texture2D image)
+        {
+            element.style.display = image != null ? DisplayStyle.Flex : DisplayStyle.None;
+            element.style.backgroundImage = image != null ? new StyleBackground(image) : StyleKeyword.None;
         }
 
         void HandleStoryError(Exception exception)
         {
             Debug.LogException(exception, this);
-            Close();
+            Dismiss();
         }
     }
 }
