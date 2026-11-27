@@ -1,0 +1,108 @@
+.dialogue-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 5%;
+    background-color: rgba(15, 12, 20, 0.30);
+}
+
+.dialogue-shell {
+    width: 90%;
+    max-width: 980px;
+    max-height: 72%;
+}
+
+.dialogue-portrait {
+    position: absolute;
+    left: 1%;
+    bottom: 100%;
+    margin-bottom: -2px;
+    width: 34%;
+    max-width: 325px;
+    height: 340px;
+}
+
+.dialogue-card {
+    flex-shrink: 1;
+    min-height: 0;
+    padding: 12px 22px 14px 22px;
+    background-color: rgb(245, 226, 189);
+    border-width: 3px;
+    border-color: rgb(163, 114, 55);
+    border-radius: 10px;
+}
+
+.dialogue-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.dialogue-speaker {
+    flex-grow: 1;
+    flex-shrink: 1;
+    color: rgb(88, 45, 29);
+    font-size: 22px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.dialogue-line-scroll {
+    flex-shrink: 1;
+    max-height: 152px;
+}
+
+.dialogue-line {
+    margin: 4px 0 12px 2px;
+    color: rgb(49, 32, 26);
+    font-size: 19px;
+    white-space: normal;
+}
+
+.dialogue-choices {
+    flex-shrink: 1;
+    max-height: 196px;
+}
+
+.dialogue-choice,
+.dialogue-continue,
+.dialogue-close {
+    color: rgb(253, 235, 198);
+    background-color: rgb(85, 47, 41);
+    border-width: 1px;
+    border-color: rgb(140, 93, 51);
+    border-radius: 5px;
+    padding: 7px 12px;
+    font-size: 16px;
+    white-space: normal;
+}
+
+.dialogue-choice {
+    -unity-text-align: middle-left;
+    margin: 2px 0;
+}
+
+.dialogue-continue {
+    align-self: flex-end;
+    margin-top: 3px;
+}
+
+.dialogue-close {
+    margin-left: 12px;
+    margin-right: 0;
+}
+
+.dialogue-choice:hover,
+.dialogue-choice:focus,
+.dialogue-continue:hover,
+.dialogue-continue:focus,
+.dialogue-close:hover,
+.dialogue-close:focus {
+    background-color: rgb(123, 66, 49);
+    border-color: rgb(200, 140, 58);
+}

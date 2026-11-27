@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DialogueView.uss"/>
+    <ui:VisualElement name="DialogueOverlay" class="dialogue-overlay" style="display: none;">
+        <ui:VisualElement class="dialogue-shell">
+            <ui:Image name="DialoguePortrait" class="dialogue-portrait" picking-mode="Ignore"/>
+            <ui:VisualElement class="dialogue-card">
+                <ui:VisualElement class="dialogue-header">
+                    <ui:Label name="DialogueSpeaker" class="dialogue-speaker" enable-rich-text="false"/>
+                    <ui:Button name="DialogueClose" class="dialogue-close" text="Fechar"/>
+                </ui:VisualElement>
+                <ui:ScrollView name="DialogueLineScroll" class="dialogue-line-scroll">
+                    <ui:Label name="DialogueLine" class="dialogue-line" enable-rich-text="false"/>
+                </ui:ScrollView>
+                <ui:ScrollView name="DialogueChoices" class="dialogue-choices"/>
+                <ui:Button name="DialogueContinue" class="dialogue-continue" text="Continuar"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

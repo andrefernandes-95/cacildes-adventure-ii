@@ -1,0 +1,79 @@
+# This repository tracks source and gameplay data. Anything else at the root
+# stays local, including Unity caches, IDE files, builds and Asset Store exports.
+/*
+!/.gitignore
+!/Assets/
+!/Packages/
+!/ProjectSettings/
+
+# Keep package declarations and Unity project configuration.
+/Packages/*
+!/Packages/manifest.json
+!/Packages/packages-lock.json
+/ProjectSettings/*
+!/ProjectSettings/*.asset
+!/ProjectSettings/*.json
+!/ProjectSettings/ProjectVersion.txt
+!/ProjectSettings/PackageManager.policy
+
+# Default-deny under Assets. Packs such as Synty, 6000FantasyIcons,
+# Nephilite Studios, StylizedFantasyCreaturesBundle and Travis Game Assets
+# stay local, including any scripts and .meta files they ship.
+/Assets/**
+!/Assets/Scripts/
+!/Assets/Scripts/**/
+!/Assets/Dialogue/
+!/Assets/Dialogue/**/
+!/Assets/UI/
+!/Assets/UI/**/
+!/Assets/Items/
+!/Assets/Items/**/
+!/Assets/Audio/
+!/Assets/Audio/**/
+!/Assets/Frame Event Types/
+!/Assets/Frame Event Types/**/
+!/Assets/Settings/
+!/Assets/Settings/**/
+
+# Folder metadata inside allowed trees. Dotted file sidecars are re-enabled
+# only for tracked extensions below.
+!/Assets/**/*.meta
+/Assets/**/*.*.meta
+
+# Code and editable UI / dialogue sources.
+!/Assets/**/*.cs
+!/Assets/**/*.cs.meta
+!/Assets/**/*.asmdef
+!/Assets/**/*.asmdef.meta
+!/Assets/**/*.asmref
+!/Assets/**/*.asmref.meta
+!/Assets/**/*.ink
+!/Assets/**/*.ink.meta
+!/Assets/**/*.uxml
+!/Assets/**/*.uxml.meta
+!/Assets/**/*.uss
+!/Assets/**/*.uss.meta
+!/Assets/**/*.tss
+!/Assets/**/*.tss.meta
+
+# ScriptableObject data in the project's own data and settings folders.
+!/Assets/Items/**/*.asset
+!/Assets/Items/**/*.asset.meta
+!/Assets/Audio/**/*.asset
+!/Assets/Audio/**/*.asset.meta
+!/Assets/Frame Event Types/**/*.asset
+!/Assets/Frame Event Types/**/*.asset.meta
+!/Assets/Settings/**/*.asset
+!/Assets/Settings/**/*.asset.meta
+
+# Only these files are allowed directly under Assets.
+/Assets/*.*
+!/Assets/Scripts.meta
+!/Assets/Dialogue.meta
+!/Assets/UI.meta
+!/Assets/Items.meta
+!/Assets/Audio.meta
+!/Assets/Frame Event Types.meta
+!/Assets/Settings.meta
+!/Assets/InputSystem_Actions.inputactions
+!/Assets/InputSystem_Actions.inputactions.meta

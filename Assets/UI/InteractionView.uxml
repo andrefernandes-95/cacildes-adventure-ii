@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False" authoring-id="1571351640">
+    <Style src="project://database/Assets/UI/Main.uss?fileID=7433441132597879392&amp;guid=d3ed60b6e0850e543b47e4405af87b93&amp;type=3#Main"/>
+    <ui:VisualElement name="PickupPrompt" class="container" style="flex-direction: row; justify-content: center; align-items: center; padding-right: 32px; padding-left: 32px; background-color: rgba(34, 25, 12, 0.98);">
+        <ui:Label text="Iron Sword" name="PickupName" class="title"/>
+    </ui:VisualElement>
+</ui:UXML>

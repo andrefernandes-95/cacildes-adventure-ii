@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc3d3f487810b54397faaa9d9ef3433, type: 3}
+  m_Name: Iron Sword
+  m_EditorClassIdentifier: Assembly-CSharp::AF.WeaponDefinition
+  displayName: Iron Sword
+  description: 
+  icon: {fileID: 21300000, guid: 07eb88851ae3fef489ea4f7f0c56fd84, type: 3}
+  isRange: 0
+  useTwoHands: 0
+  damage: 10
+  equippedPrefab: {fileID: 4378815115743654, guid: 9ec425e017ee847458f78307bdbcb90b, type: 3}
+  positionOffset: {x: 0.62, y: -0.753, z: 0.145}
+  rotationOffset: {x: -0.298, y: 89.937, z: 3.487}
+  attackAnimations:
+  - Combo03_1
+  - Combo03_2
+  - Combo03_3
+  trailEffect: {fileID: 0}
+  swing: {fileID: 8300000, guid: 265e3341852dbc245827a1f1bea19e19, type: 3}
+  hit: {fileID: 0}

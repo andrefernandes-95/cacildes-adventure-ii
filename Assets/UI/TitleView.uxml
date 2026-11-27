@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Main.uss?fileID=7433441132597879392&amp;guid=d3ed60b6e0850e543b47e4405af87b93&amp;type=3#Main"/>
+    <ui:VisualElement style="flex-grow: 1; align-items: center; justify-content: space-between; padding-top: 96px; padding-right: 64px; padding-bottom: 96px; padding-left: 64px; backdrop-filter: blur(1);">
+        <ui:Label text="Madhiva Project" name="Title" class="title" style="align-items: auto; text-shadow: 1px 1px 5px rgb(0, 0, 0); font-size: 64px;"/>
+        <ui:VisualElement name="Actions">
+            <ui:Button text="Continue" name="ContinueBTN" class="primary-button" style="font-size: 32px;"/>
+            <ui:Button text="New Game" name="NewGameBTN" class="primary-button" style="font-size: 32px;"/>
+            <ui:Button text="Exit" name="ExitBTN" class="primary-button" style="font-size: 32px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

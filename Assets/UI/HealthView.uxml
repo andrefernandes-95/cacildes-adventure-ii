@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False" authoring-id="-1595229416">
+    <ui:Template name="HealthBar" src="project://database/Assets/UI/HealthBar.uxml?fileID=9197481963319205126&amp;guid=e21a2c73ec812a246a18f31171bab318&amp;type=3#HealthBar"/>
+    <Style src="project://database/Assets/UI/Main.uss?fileID=7433441132597879392&amp;guid=d3ed60b6e0850e543b47e4405af87b93&amp;type=3#Main"/>
+    <ui:VisualElement name="HealthContainer" picking-mode="Ignore" style="flex-grow: 1; padding-top: 32px; padding-right: 32px; padding-bottom: 32px; padding-left: 32px; align-items: flex-start;">
+        <ui:Instance template="HealthBar" name="HealthBar"/>
+    </ui:VisualElement>
+</ui:UXML>
