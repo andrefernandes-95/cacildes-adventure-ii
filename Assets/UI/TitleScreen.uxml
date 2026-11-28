@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False" authoring-id="-2086009757">
+    <Style src="project://database/Assets/UI/Main.uss?fileID=7433441132597879392&amp;guid=d3ed60b6e0850e543b47e4405af87b93&amp;type=3#Main"/>
+    <Style src="project://database/Assets/UI/TitleScreen.uss?fileID=7433441132597879392&amp;guid=49361270ead14c6c92cfc69004c1e223&amp;type=3#TitleScreen"/>
+    <ui:VisualElement name="TitleRoot" class="title-root" style="background-color: rgba(20, 31, 42, 0);">
+        <ui:VisualElement name="IslandBackground" picking-mode="Ignore" class="island-background" style="background-image: url(&quot;project://database/Assets/UI/TitleIsland.png?fileID=2800000&amp;guid=21e19620a0d94ba1be3de696543d510f&amp;type=3#TitleIsland&quot;); background-color: rgb(46, 78, 135); -unity-background-image-tint-color: rgba(255, 255, 255, 0); opacity: 0;"/>
+        <ui:VisualElement picking-mode="Ignore" enabled="true" class="title-foreground" style="width: 100%; height: 100%; scale: -1 1; opacity: 0;"/>
+        <ui:VisualElement class="menu-panel">
+            <ui:Label text="CACILDES" class="game-title game-ui-font"/>
+            <ui:Label text="ADVENTURE II" class="game-subtitle game-ui-font"/>
+            <ui:VisualElement class="title-divider"/>
+            <ui:VisualElement name="TitleMenu" class="menu-content">
+                <ui:Button name="NewGame" text="New Game" class="title-button game-ui-font"/>
+                <ui:Button name="Continue" text="Continue" tooltip="Available when saving is implemented." class="title-button game-ui-font"/>
+                <ui:Button name="LoadGame" text="Load Game" tooltip="Available when saving is implemented." class="title-button game-ui-font"/>
+                <ui:Button name="Options" text="Options" class="title-button game-ui-font"/>
+                <ui:Button name="Exit" text="Exit" class="title-button game-ui-font"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="OptionsPanel" class="menu-content" style="display: none;">
+                <ui:Label text="OPTIONS" class="options-title game-ui-font"/>
+                <ui:Label text="Master Volume" class="volume-label game-ui-font"/>
+                <ui:Slider name="MasterVolume" low-value="0" high-value="1" value="1" show-input-field="false"/>
+                <ui:Button name="Back" text="Back" class="title-button game-ui-font"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

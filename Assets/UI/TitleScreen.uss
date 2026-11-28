@@ -1,0 +1,106 @@
+.title-root {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: flex-end;
+    background-color: rgb(20, 31, 42);
+    overflow: hidden;
+}
+
+.island-background {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: url("project://database/Assets/UI/TitleIsland.png?fileID=2800000&guid=21e19620a0d94ba1be3de696543d510f&type=3#TitleIsland");
+    background-size: cover;
+    background-position-x: center;
+    background-position-y: center;
+}
+
+.title-foreground {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 67%;
+    height: 55%;
+    background-image: url("project://database/Assets/UI/TitleForeground.png?fileID=2800000&guid=60c7d7a4079b41268bb1406d95163e48&type=3#TitleForeground");
+    background-size: contain;
+    background-position-x: left;
+    background-position-y: bottom;
+    background-repeat: no-repeat;
+}
+
+.menu-panel {
+    width: 33%;
+    min-width: 300px;
+    max-width: 470px;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 32px;
+    background-color: rgba(22, 26, 34, 0.91);
+    border-left-width: 2px;
+    border-left-color: rgba(211, 167, 95, 0.8);
+}
+
+.game-title {
+    font-size: 54px;
+    color: rgb(255, 244, 221);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    letter-spacing: 3px;
+}
+
+.game-subtitle {
+    font-size: 25px;
+    color: rgb(230, 199, 145);
+    -unity-text-align: middle-center;
+    letter-spacing: 4px;
+}
+
+.title-divider {
+    height: 2px;
+    width: 100%;
+    margin: 22px 0 25px 0;
+    background-color: rgba(211, 167, 95, 0.7);
+}
+
+.menu-content {
+    width: 100%;
+}
+
+.title-button {
+    min-height: 48px;
+    margin: 3px 0;
+    padding: 6px 16px;
+    background-color: rgba(62, 48, 36, 0.7);
+    border-width: 1px;
+    border-color: rgba(191, 147, 81, 0.45);
+    border-radius: 3px;
+    color: rgb(255, 243, 218);
+    font-size: 23px;
+    -unity-text-align: middle-center;
+}
+
+.title-button:hover,
+.title-button:focus {
+    background-color: rgb(102, 72, 47);
+    border-color: rgb(238, 194, 118);
+}
+
+.title-button:disabled {
+    opacity: 0.38;
+}
+
+.options-title {
+    color: rgb(255, 243, 218);
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.volume-label {
+    color: rgb(255, 243, 218);
+    font-size: 21px;
+    margin-bottom: 8px;
+}
