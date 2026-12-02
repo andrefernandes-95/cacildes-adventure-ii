@@ -20,13 +20,25 @@ namespace AF
 
         void AttachSocket()
         {
-            Transform target = Utils.FindChildRecursive(modelRoot, targetBoneName);
+            AttachToModel(modelRoot);
+        }
 
-            if (target != null)
+        public bool AttachToModel(Transform model)
+        {
+            if (model == null)
             {
-                transform.SetParent(target);
-                transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+                return false;
             }
+
+            Transform target = Utils.FindChildRecursive(model, targetBoneName);
+            if (target == null)
+            {
+                return false;
+            }
+
+            transform.SetParent(target, false);
+            transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            return true;
         }
     }
 }

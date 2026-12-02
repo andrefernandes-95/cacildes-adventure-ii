@@ -149,6 +149,10 @@ namespace AF
 
             OnOpenMenu();
             RefreshUI();
+            if (currentPage == MenuPage.Equipment)
+            {
+                equipmentView.FocusSelectedSlot();
+            }
         }
 
         void CloseMenu()
@@ -186,6 +190,10 @@ namespace AF
         {
             currentPage = page;
             RefreshUI();
+            if (currentPage == MenuPage.Equipment)
+            {
+                equipmentView.FocusSelectedSlot();
+            }
         }
 
         void RefreshUI()

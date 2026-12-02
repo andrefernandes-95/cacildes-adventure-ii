@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 
 namespace AF
 {
@@ -19,6 +20,7 @@ namespace AF
         [SerializeField, Min(0f)] float attackTurnSpeed = 180f;
 
         CharacterController characterController;
+        public event Action MovedByInput;
 
         Vector3 horizontalVelocity;
         float verticalVelocity;
@@ -88,7 +90,14 @@ namespace AF
             RotateTowardsMovement(worldDirection, deltaTime);
 
             Vector3 horizontalDisplacement = horizontalVelocity * deltaTime;
+            Vector3 previousPosition = transform.position;
             ApplyMovement(horizontalDisplacement, jumpPressed, deltaTime);
+            Vector3 displacement = transform.position - previousPosition;
+            displacement.y = 0f;
+            if (moveInput.sqrMagnitude > 0.01f && displacement.sqrMagnitude > 0.000001f)
+            {
+                MovedByInput?.Invoke();
+            }
         }
 
         void RotateTowardsMovement(Vector3 worldDirection, float deltaTime)

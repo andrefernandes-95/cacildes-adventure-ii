@@ -1,0 +1,41 @@
+.tutorial-overlay {
+    flex-grow: 1;
+    align-items: center;
+    padding-top: 8%;
+}
+
+.tutorial-banner {
+    flex-direction: row;
+    align-items: center;
+    width: 58%;
+    min-height: 76px;
+    padding: 12px 24px;
+    background-color: rgba(8, 8, 8, 0.92);
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-color: rgba(171, 153, 114, 0.58);
+}
+
+.tutorial-mark {
+    width: 46px;
+    height: 46px;
+    margin-right: 20px;
+    border-width: 1px;
+    border-color: rgba(202, 189, 154, 0.8);
+    border-radius: 23px;
+    align-items: center;
+    justify-content: center;
+}
+
+.tutorial-mark-text {
+    color: rgb(224, 214, 188);
+    font-size: 24px;
+    -unity-font-style: bold;
+}
+
+.tutorial-message {
+    flex-grow: 1;
+    color: rgb(244, 238, 222);
+    font-size: 24px;
+    white-space: normal;
+}

@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="project://database/Assets/UI/Main.uss?fileID=7433441132597879392&amp;guid=d3ed60b6e0850e543b47e4405af87b93&amp;type=3#Main"/>
+    <Style src="project://database/Assets/UI/TutorialMessage.uss?fileID=7433441132597879392&amp;guid=303e148e7f094b41a39b80e938e8b6a4&amp;type=3#TutorialMessage"/>
+    <ui:VisualElement class="tutorial-overlay" picking-mode="Ignore">
+        <ui:VisualElement name="TutorialBanner" class="tutorial-banner" picking-mode="Ignore" style="display: none;">
+            <ui:VisualElement class="tutorial-mark" picking-mode="Ignore">
+                <ui:Label text="!" class="tutorial-mark-text" picking-mode="Ignore"/>
+            </ui:VisualElement>
+            <ui:Label name="TutorialMessage" class="tutorial-message game-ui-font" picking-mode="Ignore"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

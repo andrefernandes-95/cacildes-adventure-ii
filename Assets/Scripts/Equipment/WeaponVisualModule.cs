@@ -85,6 +85,16 @@ namespace AF
 
         public void OpenHitbox()
         {
+            if (weaponInstance == null)
+            {
+                return;
+            }
+
+            if (displayedWeapon == null)
+            {
+                return;
+            }
+
             BladeTip bladeTip = weaponInstance.GetComponentInChildren<BladeTip>();
             if (bladeTip != null)
             {
@@ -100,6 +110,11 @@ namespace AF
 
         public void CloseHitbox()
         {
+            if (weaponInstance == null)
+            {
+                return;
+            }
+
             BladeTip bladeTip = weaponInstance.GetComponentInChildren<BladeTip>();
             if (bladeTip != null)
             {

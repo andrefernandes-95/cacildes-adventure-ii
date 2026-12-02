@@ -9,6 +9,7 @@ namespace AF
         [SerializeField, Min(0f)] float defense;
 
         [Header("Visual")]
+        [Tooltip("Full character model using the same rig and weapon hand bone as the default model.")]
         [SerializeField] GameObject equippedPrefab;
 
         public float Defense => defense;

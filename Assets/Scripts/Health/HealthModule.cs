@@ -7,13 +7,15 @@ namespace AF
     public sealed class HealthModule : MonoBehaviour
     {
         [SerializeField, Min(1f)] float maxHealth = 100f;
+        float equipmentHealthBonus;
+        float equipmentDefense;
 
         public event Action<Vector3> onHit;
         public event Action<HealthModule> onDamagedBy;
         public event Action onDeath;
         public event Action onChange;
 
-        public float MaxHealth => maxHealth;
+        public float MaxHealth => maxHealth + equipmentHealthBonus;
 
         public float Current
         {
@@ -35,6 +37,12 @@ namespace AF
                 return;
             }
 
+            if (equipmentDefense > 0f)
+            {
+                float minimumDamage = Mathf.Min(1f, amount);
+                amount = Mathf.Max(minimumDamage, amount - equipmentDefense);
+            }
+
             SetCurrentHealth(Mathf.Max(0, Current - amount));
 
             Debug.Log($"{gameObject.name} took {Current - amount} DMG. Current health: {Current}");
@@ -54,7 +62,21 @@ namespace AF
 
         public void Revive()
         {
-            SetCurrentHealth(maxHealth);
+            SetCurrentHealth(MaxHealth);
+        }
+
+        public void SetEquipmentBonuses(float healthBonus, float defense)
+        {
+            healthBonus = Mathf.Max(0f, healthBonus);
+            defense = Mathf.Max(0f, defense);
+            if (equipmentHealthBonus == healthBonus && equipmentDefense == defense)
+            {
+                return;
+            }
+
+            equipmentHealthBonus = healthBonus;
+            equipmentDefense = defense;
+            SetCurrentHealth(Mathf.Min(Current, MaxHealth));
         }
 
         public void SetCurrentHealth(float value)
