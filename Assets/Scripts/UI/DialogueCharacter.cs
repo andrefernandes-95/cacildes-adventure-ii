@@ -43,7 +43,21 @@ namespace AF
                 return defaultPortrait;
             }
 
-            emote = emote.Trim();
+            if (TryGetExpression(emote.Trim(), out Texture2D portrait))
+            {
+                return portrait;
+            }
+
+            return defaultPortrait;
+        }
+
+        internal bool HasExpression(string emote)
+        {
+            return TryGetExpression(emote, out _);
+        }
+
+        bool TryGetExpression(string emote, out Texture2D portrait)
+        {
             foreach (ExpressionPortrait expression in expressions)
             {
                 if (expression.portrait == null)
@@ -53,11 +67,13 @@ namespace AF
 
                 if (string.Equals(expression.emote?.Trim(), emote, StringComparison.OrdinalIgnoreCase))
                 {
-                    return expression.portrait;
+                    portrait = expression.portrait;
+                    return true;
                 }
             }
 
-            return defaultPortrait;
+            portrait = null;
+            return false;
         }
     }
 }

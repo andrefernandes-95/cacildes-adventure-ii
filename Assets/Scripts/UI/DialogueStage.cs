@@ -11,7 +11,6 @@ namespace AF
 
         readonly DialogueCharacter[] slots = new DialogueCharacter[SlotCount];
         readonly Dictionary<DialogueCharacter, string> emotes = new();
-        readonly DialogueCharacter[] sceneCharacters;
         readonly DialoguePresentation presentation;
 
         internal string SpeakerName
@@ -32,9 +31,8 @@ namespace AF
             private set;
         }
 
-        internal DialogueStage(DialogueCharacter[] sceneCharacters, DialoguePresentation presentation)
+        internal DialogueStage(DialoguePresentation presentation)
         {
-            this.sceneCharacters = sceneCharacters;
             this.presentation = presentation;
         }
 
@@ -42,6 +40,7 @@ namespace AF
         {
             string speaker = null;
             string emote = null;
+            bool castChanged = false;
 
             foreach (string tag in tags)
             {
@@ -66,14 +65,16 @@ namespace AF
 
                     case "left":
                         SetSide(0, value);
+                        castChanged = true;
                         break;
 
                     case "right":
                         SetSide(SlotsPerSide, value);
+                        castChanged = true;
                         break;
 
                     case "background":
-                        Background = presentation == null ? null : presentation.FindBackground(value);
+                        SetBackground(value);
                         break;
                 }
             }
@@ -82,25 +83,36 @@ namespace AF
             {
                 Speaker = FindCharacter(speaker);
                 SpeakerName = Speaker != null ? Speaker.DisplayName : speaker;
+                if (Speaker == null && !string.IsNullOrWhiteSpace(speaker))
+                {
+                    Debug.LogWarning($"Dialogue character '{speaker}' was not found in the presentation catalog.");
+                }
             }
 
             if (emote != null && Speaker != null)
             {
-                emotes[Speaker] = emote;
+                SetEmote(Speaker, emote);
+            }
+
+            if (speaker != null || castChanged)
+            {
+                WarnIfSpeakerHasNoSlot();
             }
         }
 
         internal DialogueCharacter CharacterAt(int index)
         {
-            foreach (DialogueCharacter character in slots)
+            if (slots[index] != null)
             {
-                if (character != null)
-                {
-                    return slots[index];
-                }
+                return slots[index];
             }
 
-            return index == 0 ? Speaker : null;
+            if (Speaker == null || Array.IndexOf(slots, Speaker) >= 0)
+            {
+                return null;
+            }
+
+            return Array.IndexOf(slots, null) == index ? Speaker : null;
         }
 
         internal Texture2D PortraitFor(DialogueCharacter character)
@@ -121,9 +133,16 @@ namespace AF
 
             foreach (string id in ids.Split(','))
             {
-                DialogueCharacter character = FindCharacter(id.Trim());
+                string characterId = id.Trim();
+                if (characterId.Length == 0)
+                {
+                    continue;
+                }
+
+                DialogueCharacter character = FindCharacter(characterId);
                 if (character == null)
                 {
+                    Debug.LogWarning($"Dialogue character '{characterId}' was not found in the presentation catalog.");
                     continue;
                 }
 
@@ -149,18 +168,60 @@ namespace AF
 
         DialogueCharacter FindCharacter(string id)
         {
-            if (string.IsNullOrEmpty(id))
+            if (string.IsNullOrEmpty(id) || presentation == null)
             {
                 return null;
             }
 
-            DialogueCharacter character = DialoguePresentation.FindCharacter(sceneCharacters, id);
-            if (character != null || presentation == null)
+            return presentation.FindCharacter(id);
+        }
+
+        void SetBackground(string id)
+        {
+            Background = null;
+            if (string.IsNullOrWhiteSpace(id) || string.Equals(id, "none", StringComparison.OrdinalIgnoreCase))
             {
-                return character;
+                return;
             }
 
-            return presentation.FindCharacter(id);
+            if (presentation != null && presentation.TryFindBackground(id, out Texture2D image))
+            {
+                Background = image;
+                return;
+            }
+
+            Debug.LogWarning($"Dialogue background '{id}' was not found in the presentation catalog.");
+        }
+
+        void SetEmote(DialogueCharacter character, string emote)
+        {
+            if (string.IsNullOrWhiteSpace(emote) || string.Equals(emote, "normal", StringComparison.OrdinalIgnoreCase))
+            {
+                emotes.Remove(character);
+                return;
+            }
+
+            if (!character.HasExpression(emote))
+            {
+                Debug.LogWarning($"Dialogue character '{character.Id}' has no portrait for emote '{emote}'; using the default portrait.");
+            }
+
+            emotes[character] = emote;
+        }
+
+        void WarnIfSpeakerHasNoSlot()
+        {
+            if (Speaker == null || Array.IndexOf(slots, Speaker) >= 0)
+            {
+                return;
+            }
+
+            if (Array.IndexOf(slots, null) >= 0)
+            {
+                return;
+            }
+
+            Debug.LogWarning($"Dialogue speaker '{Speaker.Id}' cannot be displayed because all four portrait slots are occupied.");
         }
     }
 }

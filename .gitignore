@@ -3,6 +3,9 @@
 /*
 !/.gitignore
 !/AGENTS.md
+!/Specs/
+/Specs/*
+!/Specs/*.md
 !/Assets/
 !/Packages/
 !/ProjectSettings/

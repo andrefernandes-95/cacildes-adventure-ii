@@ -2,6 +2,15 @@
 
 Write game code a teammate can understand, debug, and change under pressure. Production quality means predictable behavior, clear ownership, good tools for authors, and reliable builds. Keep the design as small as the feature allows.
 
+## Spec-driven development
+
+- For implementation work, create or update one feature spec in `Specs/` before changing the implementation. Use `Specs/_template.md` and name the file with a short, descriptive kebab-case name. Keep the goal, player impact, acceptance criteria, decisions, plan, changes, and validation together in that one file.
+- Reuse the existing spec for follow-up work on the same feature. Update it as decisions are made and work is verified; record meaningful outcomes and open issues, not a transcript. Keep small changes short, and omit sections that do not apply. Research, reviews, and answers that do not change the project do not need a spec.
+- Begin with observable player or developer needs, and avoid inventing an audience, feature, or requirement. State assumptions and ask when an answer materially changes the design. Separate confirmed behavior from proposals and record unresolved choices.
+- Plan against the actual Unity project and existing systems. Identify affected scenes, assets, input, UI, saves, and integration points when relevant. Record whether required files are ignored by Git and any manual setup, missing content, or limitations.
+- Implement within the agreed scope and keep working autonomously. Record changes and test results, including failures and work that remains unverified. Mark criteria and tasks complete only when supported by evidence; update the spec when the scope or decision changes.
+- Write specs in English by default. Keep the wording concrete and brief, and apply the design and Unity rules below. A spec is not a request for approval unless the user or a higher-priority instruction requires one.
+
 ## Design
 
 - **SOLID as a checklist.** Give a module one reason to change. Extend through a clear seam when a second case exists. Keep substitutes compatible, interfaces small, and policy independent of engine details.

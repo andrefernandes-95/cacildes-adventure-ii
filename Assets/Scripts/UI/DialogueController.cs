@@ -18,7 +18,6 @@ namespace AF
         [SerializeField] PlayerLocomotion playerLocomotion;
         [SerializeField] ThirdPersonCamera thirdPersonCamera;
         [SerializeField] HealthModule playerHealth;
-        [SerializeField] DialogueCharacter[] characters = Array.Empty<DialogueCharacter>();
         [Tooltip("Uses the shared dialogue presentation if left empty.")]
         [SerializeField] DialoguePresentation presentation;
 
@@ -139,7 +138,12 @@ namespace AF
                     presentation = Resources.Load<DialoguePresentation>("DialoguePresentation");
                 }
 
-                stage = new DialogueStage(characters, presentation);
+                if (presentation == null)
+                {
+                    Debug.LogWarning("No dialogue presentation catalog is assigned or available in Resources.", this);
+                }
+
+                stage = new DialogueStage(presentation);
                 line = string.Empty;
                 story = newStory;
 

@@ -19,12 +19,7 @@ namespace AF
 
         internal DialogueCharacter FindCharacter(string id)
         {
-            return FindCharacter(characters, id);
-        }
-
-        internal static DialogueCharacter FindCharacter(DialogueCharacter[] cast, string id)
-        {
-            foreach (DialogueCharacter character in cast)
+            foreach (DialogueCharacter character in characters)
             {
                 if (character == null)
                 {
@@ -40,17 +35,19 @@ namespace AF
             return null;
         }
 
-        internal Texture2D FindBackground(string id)
+        internal bool TryFindBackground(string id, out Texture2D image)
         {
             foreach (Background background in backgrounds)
             {
                 if (string.Equals(background.id, id, StringComparison.OrdinalIgnoreCase))
                 {
-                    return background.image;
+                    image = background.image;
+                    return image != null;
                 }
             }
 
-            return null;
+            image = null;
+            return false;
         }
     }
 }
