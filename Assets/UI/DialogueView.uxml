@@ -1,9 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Main.uss?fileID=7433441132597879392&amp;guid=d3ed60b6e0850e543b47e4405af87b93&amp;type=3#Main"/>
     <ui:VisualElement name="Root" picking-mode="Ignore" style="flex-grow: 1; padding-top: 10%; padding-right: 10%; padding-bottom: 10%; padding-left: 10%; justify-content: flex-end;">
-        <ui:VisualElement name="ActorPortrait" style="background-image: url(&quot;project://database/Assets/6000FantasyIcons/AvatarIconsMegapack/CharacterIcons/Characters_nobg/Human_03_nobg%202.png?fileID=2800000&amp;guid=048817850ec99444d975fecc9bf859d2&amp;type=3#Human_03_nobg 2&quot;); width: 200px; height: 200px; align-self: flex-start;"/>
+        <ui:VisualElement name="CharacterPortrait" style="background-image: url(&quot;project://database/Assets/6000FantasyIcons/AvatarIconsMegapack/CharacterIcons/Characters_nobg/Human_03_nobg%202.png?fileID=2800000&amp;guid=048817850ec99444d975fecc9bf859d2&amp;type=3#Human_03_nobg 2&quot;); width: 200px; height: 200px; align-self: flex-start;"/>
         <ui:Button text="" name="DialogueButtonPanel" class="primary-button" style="font-size: 32px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; backdrop-filter: blur(2); padding-right: 32px; padding-left: 32px;">
-            <ui:Label text="Soldier:" name="CharacterName" picking-mode="Ignore" style="font-size: 24px; -unity-font-style: bold; color: rgb(217, 181, 75); text-shadow: 1px 1px 5px rgb(0, 0, 0); -unity-text-align: middle-left;"/>
+            <ui:Label text="Soldier:" name="CharacterText" picking-mode="Ignore" style="font-size: 24px; -unity-font-style: bold; color: rgb(217, 181, 75); text-shadow: 1px 1px 5px rgb(0, 0, 0); -unity-text-align: middle-left;"/>
             <ui:Label text="How are you doing today, kid?" name="DialogueText" picking-mode="Ignore" style="text-shadow: 1px 1px 5px rgb(0, 0, 0); -unity-text-align: middle-left;"/>
             <ui:Label text="[ENTER] Continue" picking-mode="Ignore" name="Controls" style="-unity-font-style: normal; -unity-text-align: middle-right; font-size: 16px; text-shadow: 1px 1px 5px rgb(0, 0, 0);"/>
         </ui:Button>

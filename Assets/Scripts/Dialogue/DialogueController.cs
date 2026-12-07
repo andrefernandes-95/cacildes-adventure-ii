@@ -13,9 +13,15 @@ namespace AF
         [SerializeField] PanelRenderer panelRenderer;
         [SerializeField] CursorManager cursorManager;
 
+        [Header("Data")]
+        [SerializeField] CharacterData[] characters;
+
         VisualElement root;
         Button dialogueButtonPanel;
+
+        Label characterText;
         Label dialogueText;
+        VisualElement portrait;
 
         Story story;
 
@@ -58,10 +64,31 @@ namespace AF
             this.root = root;
             dialogueButtonPanel = root.Q<Button>("DialogueButtonPanel");
             dialogueText = root.Q<Label>("DialogueText");
+            characterText = root.Q<Label>("CharacterText");
+            portrait = root.Q<VisualElement>("CharacterPortrait");
+            portrait.style.display = DisplayStyle.None;
 
             dialogueButtonPanel.clicked += ContinueDialogue;
             dialogueButtonPanel.RegisterCallback<FocusOutEvent>(OnDialogueFocusOut);
             root.style.display = DisplayStyle.None;
+        }
+
+        CharacterData FindCharacter(string id)
+        {
+            foreach (CharacterData characterData in characters)
+            {
+                if (characterData == null)
+                {
+                    continue;
+                }
+
+                if (string.Equals(characterData.Id, id, System.StringComparison.OrdinalIgnoreCase))
+                {
+                    return characterData;
+                }
+            }
+
+            return null;
         }
 
         public void StartDialogue(InkFile inkFile)
@@ -81,7 +108,44 @@ namespace AF
             story = new Story(inkFile.storyJson);
             root.style.display = DisplayStyle.Flex;
             ContinueDialogue();
+        }
 
+        void ShowLine(string line)
+        {
+            int separator = line.IndexOf(':');
+
+            if (separator < 0)
+            {
+                characterText.text = string.Empty;
+                dialogueText.text = line;
+                return;
+            }
+
+            string id = line.Substring(0, separator).Trim();
+            CharacterData characterData = FindCharacter(id);
+
+            if (characterData == null)
+            {
+                Debug.LogWarning($"Dialogue character '{id}' was not found", this);
+
+                characterText.text = string.Empty;
+                dialogueText.text = line;
+                return;
+            }
+
+            string dialogue = line.Substring(separator + 1).Trim();
+            characterText.text = characterData.DisplayName;
+            dialogueText.text = dialogue;
+
+            if (characterData.Portrait != null)
+            {
+                portrait.style.backgroundImage = new StyleBackground(characterData.Portrait);
+                portrait.style.display = DisplayStyle.Flex;
+            }
+            else
+            {
+                portrait.style.display = DisplayStyle.None;
+            }
         }
 
         void ContinueDialogue()
@@ -97,7 +161,9 @@ namespace AF
                 return;
             }
 
-            dialogueText.text = story.Continue().Trim();
+            string line = story.Continue().Trim();
+            ShowLine(line);
+
             dialogueButtonPanel.Focus();
             cursorManager.ShowCursor();
         }
