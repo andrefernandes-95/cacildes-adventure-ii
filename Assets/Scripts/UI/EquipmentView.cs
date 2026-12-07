@@ -18,21 +18,13 @@ namespace AF
             Spell
         }
 
-        [Header("Required References")]
+        [Header("Dependencies")]
         [SerializeField] InventoryModule inventoryModule;
 
         private ScrollView itemList;
         private VisualElement itemIcon;
         private Label itemName;
         private Label itemDescription;
-        private Label listTitle;
-        private Button clearSlot;
-        private Button equipButton;
-        private Button weaponSlot;
-        private Button shieldSlot;
-        private Button armorSlot;
-        private Button accessorySlot;
-        private Button accessory2Slot;
 
         private Button selectedTab;
         private Button selectedItemButton;
@@ -55,24 +47,13 @@ namespace AF
             itemIcon = root.Q<VisualElement>("ItemIcon");
             itemName = root.Q<Label>("ItemName");
             itemDescription = root.Q<Label>("ItemDescription");
-            listTitle = root.Q<Label>("ListTitle");
-            clearSlot = root.Q<Button>("ClearSlotBTN");
-            equipButton = root.Q<Button>("EquipBTN");
-            weaponSlot = root.Q<Button>("WeaponBTN");
-            shieldSlot = root.Q<Button>("ShieldBTN");
-            armorSlot = root.Q<Button>("ArmorBTN");
-            accessorySlot = root.Q<Button>("AccessoryBTN");
-            accessory2Slot = root.Q<Button>("Accessory2BTN");
 
             inventoryModule.Changed += OnInventoryChanged;
-            clearSlot.clicked += ClearCurrentSlot;
-            equipButton.clicked += EquipSelected;
 
             BindCategory(root, "WeaponBTN", ItemCategory.Weapon);
             BindCategory(root, "ShieldBTN", ItemCategory.Shield);
             BindCategory(root, "ArmorBTN", ItemCategory.Armor);
             BindCategory(root, "AccessoryBTN", ItemCategory.Accessory);
-            BindCategory(root, "Accessory2BTN", ItemCategory.Accessory2);
 
             BindHotkey(root, "Hotkey1BTN", 1);
             BindHotkey(root, "Hotkey2BTN", 2);
@@ -125,30 +106,11 @@ namespace AF
             selectedTab.AddToClassList(IS_SELECTED);
         }
 
-        public void FocusSelectedSlot()
-        {
-            if (selectedTab == null)
-            {
-                return;
-            }
-
-            selectedTab.schedule.Execute(() =>
-            {
-                if (selectedTab != null)
-                {
-                    selectedTab.Focus();
-                }
-            });
-        }
-
         void ShowCategory(ItemCategory itemCategory)
         {
             currentCategory = itemCategory;
             favoriteSlot = -1;
-            selectedItem = GetEquippedItem();
-            listTitle.text = itemCategory.ToString().ToUpperInvariant();
-            clearSlot.text = "Unequip";
-            equipButton.text = "Equip selected";
+            selectedItem = null;
             RefreshItems();
         }
 
@@ -156,9 +118,6 @@ namespace AF
         {
             favoriteSlot = hotkeyNumber - 1;
             selectedItem = inventoryModule.GetFavorite(favoriteSlot);
-            listTitle.text = "QUICK SLOT " + hotkeyNumber;
-            clearSlot.text = "Clear quick slot";
-            equipButton.text = "Assign selected";
             RefreshItems();
         }
 
@@ -177,16 +136,6 @@ namespace AF
                 inventoryModule.Changed -= OnInventoryChanged;
             }
 
-            if (clearSlot != null)
-            {
-                clearSlot.clicked -= ClearCurrentSlot;
-            }
-
-            if (equipButton != null)
-            {
-                equipButton.clicked -= EquipSelected;
-            }
-
             foreach (Action unbind in unbindActions)
             {
                 unbind();
@@ -200,9 +149,6 @@ namespace AF
             itemList = null;
             itemName = null;
             itemDescription = null;
-            clearSlot = null;
-            equipButton = null;
-            listTitle = null;
 
             selectedTab = null;
             selectedItemButton = null;
@@ -215,7 +161,6 @@ namespace AF
 
         void RefreshItems()
         {
-            RefreshSlots();
             ClearList();
             itemIcon.style.display = DisplayStyle.None;
 
@@ -247,68 +192,6 @@ namespace AF
             }
         }
 
-        void RefreshSlots()
-        {
-            weaponSlot.text = SlotText("Weapon", inventoryModule.Weapon);
-            shieldSlot.text = SlotText("Shield", inventoryModule.Shield);
-            armorSlot.text = SlotText("Armor set", inventoryModule.Armor);
-            accessorySlot.text = SlotText("Accessory 1", inventoryModule.Accessory1);
-            accessory2Slot.text = SlotText("Accessory 2", inventoryModule.Accessory2);
-        }
-
-        static string SlotText(string label, ItemDefinition item)
-        {
-            if (item == null)
-            {
-                return label + "  —  Empty";
-            }
-
-            return label + "  —  " + item.DisplayName;
-        }
-
-        void ClearCurrentSlot()
-        {
-            if (favoriteSlot >= 0)
-            {
-                inventoryModule.ClearFavorite(favoriteSlot);
-                selectedItem = null;
-                RefreshItems();
-                return;
-            }
-
-            switch (currentCategory)
-            {
-                case ItemCategory.Weapon:
-                    inventoryModule.UnequipWeapon();
-                    break;
-                case ItemCategory.Shield:
-                    inventoryModule.UnequipShield();
-                    break;
-                case ItemCategory.Armor:
-                    inventoryModule.UnequipArmor();
-                    break;
-                case ItemCategory.Accessory:
-                    inventoryModule.UnequipAccessory(0);
-                    break;
-                case ItemCategory.Accessory2:
-                    inventoryModule.UnequipAccessory(1);
-                    break;
-            }
-        }
-
-        void EquipSelected()
-        {
-            if (selectedItem == null)
-            {
-                return;
-            }
-
-            if (!ActivateItem(selectedItem))
-            {
-                itemDescription.text = "Could not use this item in this slot.";
-            }
-        }
-
         bool MatchesCategory(ItemDefinition itemDefinition)
         {
             return currentCategory switch
@@ -323,7 +206,15 @@ namespace AF
 
         void AddItemRow(ItemDefinition item, int quantity)
         {
-            bool equipped = favoriteSlot < 0 && item == GetEquippedItem();
+            bool equipped =
+                favoriteSlot < 0
+                && (
+                    item == inventoryModule.Weapon
+                    || item == inventoryModule.Shield
+                    || item == inventoryModule.Armor
+                    || (currentCategory == ItemCategory.Accessory && item == inventoryModule.Accessory1)
+                    || (currentCategory == ItemCategory.Accessory2 && item == inventoryModule.Accessory2)
+                );
 
             var row = new Button();
             row.style.flexDirection = FlexDirection.Row;
@@ -366,10 +257,6 @@ namespace AF
 
             row.AddToClassList("primary-button");
             row.AddToClassList("item-button");
-            row.RegisterCallback<FocusEvent>(evt =>
-            {
-                SelectRow(item, row);
-            });
 
             row.clickable.clickedWithEventInfo += evt =>
             {
@@ -379,8 +266,10 @@ namespace AF
                 bool doubleClick = sameRow && evt is IPointerEvent { clickCount: 2 };
                 if (doubleClick || evt is NavigationSubmitEvent)
                 {
-                    EquipSelected();
-                    selectedItemButton?.Focus();
+                    if (!ActivateItem(item))
+                    {
+                        itemDescription.text = "Could not use this item in this slot";
+                    }
                 }
             };
 
@@ -390,19 +279,6 @@ namespace AF
             {
                 SelectRow(item, row);
             }
-        }
-
-        ItemDefinition GetEquippedItem()
-        {
-            return currentCategory switch
-            {
-                ItemCategory.Weapon => inventoryModule.Weapon,
-                ItemCategory.Shield => inventoryModule.Shield,
-                ItemCategory.Armor => inventoryModule.Armor,
-                ItemCategory.Accessory => inventoryModule.Accessory1,
-                ItemCategory.Accessory2 => inventoryModule.Accessory2,
-                _ => null
-            };
         }
 
         void SelectRow(ItemDefinition item, Button row)
@@ -442,7 +318,7 @@ namespace AF
                 WeaponDefinition weaponDefinition => inventoryModule.EquipWeapon(weaponDefinition),
                 ShieldDefinition shieldDefinition => inventoryModule.EquipShield(shieldDefinition),
                 ArmorDefinition armorDefinition => inventoryModule.EquipArmor(armorDefinition),
-                AccessoryDefinition accessoryDefinition => inventoryModule.EquipAccessory(accessoryDefinition, currentCategory == ItemCategory.Accessory ? 0 : 1),
+                AccessoryDefinition accessoryDefinition => inventoryModule.EquipAccessory(accessoryDefinition, currentCategory == ItemCategory.Accessory ? 1 : 0),
                 _ => false
             };
         }

@@ -1,6 +1,5 @@
 namespace AF
 {
-    using System;
     using System.Collections.Generic;
     using UnityEngine;
     using UnityEngine.Events;
@@ -22,7 +21,6 @@ namespace AF
 
         int comboIndex = 0;
         bool hasComboQueued = false;
-        public event Action AttackStarted;
 
         float nextAttackTime;
         bool IsLastAttack => comboIndex >= hashedAttacks.Count - 1;
@@ -94,16 +92,9 @@ namespace AF
                 return false;
             }
 
-            if (hashedAttacks.Count == 0)
-            {
-                Debug.LogWarning("Weapon has no attack animations: " + weapon.name, weapon);
-                return false;
-            }
-
             IsAttacking = true;
 
             PlayAttack();
-            AttackStarted?.Invoke();
             return true;
         }
 

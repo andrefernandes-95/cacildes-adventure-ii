@@ -20,14 +20,19 @@ namespace AF
         [SerializeField] PlayerLocomotion playerLocomotion;
         [SerializeField] ThirdPersonCamera thirdPersonCamera;
 
-        [Header("Optional References")]
-        [SerializeField] DialogueController dialogue;
-
         [Header("Input Actions")]
         [SerializeField] InputActionReference toggleMenuAction;
         InputAction toggleAction;
 
         bool isOpen;
+        public bool IsOpen => isOpen;
+        public bool IsGameplayInputBlocked
+        {
+            get
+            {
+                return isOpen;
+            }
+        }
 
         MenuNavbar menuNavbar;
         MenuPage currentPage = MenuPage.Equipment;
@@ -43,31 +48,6 @@ namespace AF
         bool previousPlayerLocomotionEnabled;
         bool previousThirdPersonCameraEnabled;
 
-        public bool IsOpen
-        {
-            get
-            {
-                return isOpen;
-            }
-        }
-
-        public bool IsGameplayInputBlocked
-        {
-            get
-            {
-                if (isOpen)
-                {
-                    return true;
-                }
-
-                return dialogue != null && dialogue.BlocksGameplayInput;
-            }
-        }
-
-        internal void SetDialogueController(DialogueController controller)
-        {
-            dialogue = controller;
-        }
 
         void OnEnable()
         {
@@ -118,11 +98,6 @@ namespace AF
 
         void OnToggleMenu(InputAction.CallbackContext context)
         {
-            if (dialogue != null && dialogue.BlocksGameplayInput)
-            {
-                return;
-            }
-
             if (isOpen)
             {
                 CloseMenu();
@@ -149,10 +124,6 @@ namespace AF
 
             OnOpenMenu();
             RefreshUI();
-            if (currentPage == MenuPage.Equipment)
-            {
-                equipmentView.FocusSelectedSlot();
-            }
         }
 
         void CloseMenu()
@@ -190,10 +161,6 @@ namespace AF
         {
             currentPage = page;
             RefreshUI();
-            if (currentPage == MenuPage.Equipment)
-            {
-                equipmentView.FocusSelectedSlot();
-            }
         }
 
         void RefreshUI()

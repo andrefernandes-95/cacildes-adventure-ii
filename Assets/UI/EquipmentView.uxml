@@ -1,43 +1,45 @@
-<ui:UXML xmlns:ui="UnityEngine.UIElements">
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False" authoring-id="1571351640">
     <Style src="project://database/Assets/UI/Main.uss?fileID=7433441132597879392&amp;guid=d3ed60b6e0850e543b47e4405af87b93&amp;type=3#Main"/>
-    <Style src="project://database/Assets/UI/EquipmentView.uss?fileID=7433441132597879392&amp;guid=5b8ff2efa6be4ace994d45325814cf36&amp;type=3#EquipmentView"/>
-    <ui:VisualElement name="Container" class="equipment-menu">
-        <ui:VisualElement name="Navbar" class="equipment-navbar">
-            <ui:Button text="Equipment" name="EquipmentButton" class="equipment-nav-button"/>
-            <ui:Button text="System" name="SystemButton" class="equipment-nav-button"/>
+    <ui:VisualElement name="BackgroundBlur" style="backdrop-filter: blur(15); position: absolute; width: 100%; height: 100%; filter: none;"/>
+    <ui:VisualElement name="Container" style="flex-grow: 1; box-shadow: inset 0 0 500px 250px rgb(0, 0, 0); padding-top: 32px; padding-right: 64px; padding-bottom: 64px; padding-left: 64px;">
+        <ui:VisualElement name="Navbar" style="flex-direction: row; justify-content: center; padding-top: 8px; padding-right: 8px; padding-bottom: 8px; padding-left: 8px;">
+            <ui:Button text="Equipment" name="EquipmentButton" class="main-button primary-button"/>
+            <ui:Button text="System" name="SystemButton" class="main-button primary-button"/>
         </ui:VisualElement>
-        <ui:VisualElement name="EquipmentPage" class="equipment-page">
-            <ui:Label text="EQUIPMENT" class="equipment-heading"/>
-            <ui:VisualElement class="equipment-columns">
-                <ui:VisualElement class="equipment-slots">
-                    <ui:Label text="EQUIPPED" class="equipment-section-heading"/>
-                    <ui:Button name="WeaponBTN" class="equipment-slot"/>
-                    <ui:Button name="ShieldBTN" class="equipment-slot"/>
-                    <ui:Button name="ArmorBTN" class="equipment-slot"/>
-                    <ui:Button name="AccessoryBTN" class="equipment-slot"/>
-                    <ui:Button name="Accessory2BTN" class="equipment-slot"/>
-                    <ui:Label text="QUICK SLOTS" class="equipment-section-heading"/>
-                    <ui:VisualElement class="equipment-quick-slots">
-                        <ui:Button name="Hotkey1BTN" text="1" class="equipment-quick-slot"/>
-                        <ui:Button name="Hotkey2BTN" text="2" class="equipment-quick-slot"/>
-                        <ui:Button name="Hotkey3BTN" text="3" class="equipment-quick-slot"/>
-                        <ui:Button name="Hotkey4BTN" text="4" class="equipment-quick-slot"/>
+        <ui:VisualElement name="EquipmentPage" class="container" style="flex-grow: 1; flex-direction: column;">
+            <ui:VisualElement name="SlotSelection" style="flex-direction: row; justify-content: center; padding-top: 8px; padding-right: 8px; padding-bottom: 8px; padding-left: 8px; flex-wrap: wrap; margin-bottom: 16px;">
+                <ui:Button text="Weapon" name="WeaponBTN" class="main-button primary-button"/>
+                <ui:Button text="Shield" name="ShieldBTN" class="main-button primary-button"/>
+                <ui:Button text="Armor" name="ArmorBTN" class="main-button primary-button"/>
+                <ui:Button text="Accessory" name="AccessoryBTN" class="main-button primary-button"/>
+                <ui:Button text="Hotkey 1" name="Hotkey1BTN" class="main-button primary-button"/>
+                <ui:Button text="Hotkey 2" name="Hotkey2BTN" class="main-button primary-button"/>
+                <ui:Button text="Hotkey 3" name="Hotkey3BTN" class="main-button primary-button"/>
+                <ui:Button text="Hotkey 4" name="Hotkey4BTN" class="main-button primary-button"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="ItemPanel" style="flex-grow: 1; opacity: 1; flex-direction: column;">
+                <ui:ScrollView name="ItemList" class="container" style="flex-grow: 1;">
+                    <ui:Button text="Iron Sword" name="Item" class="primary-button"/>
+                    <ui:Button text="Iron Sword" name="Item" class="primary-button"/>
+                    <ui:Button text="Iron Sword" name="Item" class="primary-button"/>
+                    <ui:Button text="Iron Sword" name="Item" class="primary-button"/>
+                    <ui:Button text="Iron Sword" name="Item" class="primary-button"/>
+                    <ui:Button text="Iron Sword" name="Item" class="primary-button"/>
+                    <ui:Button text="Iron Sword" name="Item" class="primary-button"/>
+                </ui:ScrollView>
+                <ui:VisualElement name="ItemDescription" class="container" style="flex-direction: row; align-items: center; padding-top: 32px; padding-right: 32px; padding-bottom: 32px; padding-left: 32px;">
+                    <ui:VisualElement name="ItemIcon" style="width: 75px; height: 75px; background-image: none;"/>
+                    <ui:VisualElement name="ItemDescriptionContainer" style="flex-grow: 1; flex-direction: row; justify-content: space-between;">
+                        <ui:Label text="Iron Sword" name="ItemName" class="title"/>
+                        <ui:Label text="+20 Physical Damage" name="ItemDescription" class="title" style="-unity-font-style: normal;"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement class="equipment-items">
-                    <ui:Label name="ListTitle" text="WEAPONS" class="equipment-section-heading"/>
-                    <ui:ScrollView name="ItemList" class="equipment-item-list"/>
-                    <ui:Button name="EquipBTN" text="Equip selected" class="equipment-clear-button"/>
-                    <ui:Button name="ClearSlotBTN" text="Unequip" class="equipment-clear-button"/>
-                </ui:VisualElement>
-                <ui:VisualElement class="equipment-details">
-                    <ui:Label text="ITEM DETAILS" class="equipment-section-heading"/>
-                    <ui:VisualElement name="ItemIcon" class="equipment-detail-icon"/>
-                    <ui:Label name="ItemName" text="No item selected" class="equipment-item-name"/>
-                    <ui:Label name="ItemDescription" class="equipment-description"/>
-                </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Label text="Select a slot  ·  Double-click or confirm to equip  ·  Esc to close" class="equipment-footer"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Footer" style="flex-direction: row; justify-content: flex-end; padding-top: 8px; padding-right: 8px; padding-bottom: 8px; padding-left: 8px;">
+            <ui:Label text="Double Click - Equip Item" name="Select" class="primary-button"/>
+            <ui:Label text="Click - Select Item" name="Select" class="primary-button"/>
+            <ui:Label text="Esc - Exit" name="ExitPrompt" class="primary-button"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
