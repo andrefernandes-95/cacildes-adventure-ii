@@ -10,9 +10,20 @@ namespace AF
         {
             if (hideCursorOnStart)
             {
-                Cursor.lockState = CursorLockMode.Locked;
-                Cursor.visible = false;
+                HideCursor();
             }
+        }
+
+        public void ShowCursor()
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+
+        public void HideCursor()
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
         }
     }
 }

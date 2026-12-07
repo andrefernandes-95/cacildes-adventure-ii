@@ -14,9 +14,6 @@ namespace AF
         [Header("Input")]
         [SerializeField] string bindingGroup = "Keyboard&Mouse";
 
-        [Header("World Space")]
-        [SerializeField] Vector3 worldOffset = new(0f, 0.5f, 0f);
-
         VisualElement prompt;
         Label displayName;
 
@@ -65,7 +62,7 @@ namespace AF
                 return;
             }
 
-            transform.SetPositionAndRotation(target.InteractionPosition + worldOffset, Camera.main.transform.rotation);
+            transform.SetPositionAndRotation(target.InteractionPosition, Camera.main.transform.rotation);
 
             displayName.text = target.GetPromptText();
             prompt.style.display = DisplayStyle.Flex;
