@@ -7,6 +7,7 @@ namespace AF
     {
         [Header("Dependencies")]
         [SerializeField] InteractionModule interactionModule;
+        [SerializeField] Soundbank soundbank;
 
         [Header("Prefab")]
         [SerializeField] PanelRenderer panelInstance;
@@ -16,6 +17,16 @@ namespace AF
 
         VisualElement prompt;
         Label displayName;
+
+        AudioSource audioSource;
+        bool hasPlayed = false;
+
+        void Awake()
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.volume = 0.5f;
+        }
 
         void OnEnable()
         {
@@ -66,6 +77,12 @@ namespace AF
 
             displayName.text = target.GetPromptText();
             prompt.style.display = DisplayStyle.Flex;
+
+            if (!hasPlayed)
+            {
+                hasPlayed = true;
+                audioSource.PlayOneShot(soundbank.Prompt);
+            }
         }
 
         void Hide()
@@ -74,6 +91,8 @@ namespace AF
             {
                 prompt.style.display = DisplayStyle.None;
             }
+
+            hasPlayed = false;
         }
     }
 }

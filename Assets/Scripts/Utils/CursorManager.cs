@@ -6,6 +6,8 @@ namespace AF
     {
         [SerializeField] bool hideCursorOnStart = true;
 
+        public bool IsVisible => Cursor.visible || Cursor.lockState == CursorLockMode.None;
+
         void Start()
         {
             if (hideCursorOnStart)

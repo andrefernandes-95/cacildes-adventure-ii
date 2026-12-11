@@ -1,11 +1,14 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Main.uss?fileID=7433441132597879392&amp;guid=d3ed60b6e0850e543b47e4405af87b93&amp;type=3#Main"/>
-    <ui:VisualElement style="flex-grow: 1; align-items: center; justify-content: space-between; padding-top: 96px; padding-right: 64px; padding-bottom: 96px; padding-left: 64px; backdrop-filter: blur(1);">
-        <ui:Label text="Madhiva Project" name="Title" class="title" style="align-items: auto; text-shadow: 1px 1px 5px rgb(0, 0, 0); font-size: 64px;"/>
-        <ui:VisualElement name="Actions">
-            <ui:Button text="Continue" name="ContinueBTN" class="primary-button" style="font-size: 32px;"/>
-            <ui:Button text="New Game" name="NewGameBTN" class="primary-button" style="font-size: 32px;"/>
-            <ui:Button text="Exit" name="ExitBTN" class="primary-button" style="font-size: 32px;"/>
+    <ui:VisualElement style="align-self: flex-end; flex-grow: 1; justify-content: space-around; filter: none; backdrop-filter: none; background-color: rgba(65, 48, 24, 0.784); padding-top: 12px; padding-right: 64px; padding-bottom: 12px; padding-left: 64px; margin-right: 96px; border-left-color: rgba(185, 137, 54, 0.392); border-right-color: rgba(185, 137, 54, 0.392); border-top-color: rgba(185, 137, 54, 0.392); border-bottom-color: rgba(185, 137, 54, 0.392); border-top-width: 0; border-right-width: 2px; border-bottom-width: 0; border-left-width: 2px;">
+        <ui:VisualElement>
+            <ui:Label text="Cacildes &#10;Adventure II" name="Title" class="title" style="align-items: auto; text-shadow: 5px 5px 5px rgb(0, 0, 0); font-size: 72px; -unity-font-style: bold; -unity-text-align: upper-center; border-bottom-width: 2px; border-left-color: rgba(185, 137, 54, 0.502); border-right-color: rgba(185, 137, 54, 0.502); border-top-color: rgba(185, 137, 54, 0.502); border-bottom-color: rgba(185, 137, 54, 0.502);"/>
+            <ui:Label text="A Game By André Fernandes" name="Author" class="title" style="align-items: auto; text-shadow: 5px 5px 5px rgb(0, 0, 0); font-size: 24px; -unity-font-style: italic; -unity-text-align: upper-center; margin-top: 12px;"/>
+        </ui:VisualElement>
+        <ui:VisualElement name="Actions" style="align-self: center;">
+            <ui:Button text="Continue" name="ContinueBTN" class="primary-button" style="font-size: 36px; padding-right: 24px; padding-left: 24px;"/>
+            <ui:Button text="New Game" name="NewGameBTN" class="primary-button" style="font-size: 36px; padding-right: 24px; padding-left: 24px;"/>
+            <ui:Button text="Exit" name="ExitBTN" class="primary-button" style="font-size: 36px; padding-left: 24px; padding-right: 24px;"/>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

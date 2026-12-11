@@ -19,6 +19,7 @@ namespace AF
         [Header("Dependencies")]
         [SerializeField] PlayerLocomotion playerLocomotion;
         [SerializeField] ThirdPersonCamera thirdPersonCamera;
+        [SerializeField] Soundbank soundbank;
 
         [Header("Input Actions")]
         [SerializeField] InputActionReference toggleMenuAction;
@@ -48,6 +49,14 @@ namespace AF
         bool previousPlayerLocomotionEnabled;
         bool previousThirdPersonCameraEnabled;
 
+        AudioSource audioSource;
+
+        void Awake()
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.volume = 0.5f;
+        }
 
         void OnEnable()
         {
@@ -122,6 +131,8 @@ namespace AF
             UnityEngine.Cursor.lockState = CursorLockMode.None;
             UnityEngine.Cursor.visible = true;
 
+            audioSource.PlayOneShot(soundbank.MenuOpen);
+
             OnOpenMenu();
             RefreshUI();
         }
@@ -137,6 +148,8 @@ namespace AF
 
             UnityEngine.Cursor.lockState = previousCursorLockMode;
             UnityEngine.Cursor.visible = previousCursorVisible;
+
+            audioSource.PlayOneShot(soundbank.MenuClose);
 
             OnCloseMenu();
             RefreshUI();

@@ -1,0 +1,10 @@
+.tutorial-message {
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: .3s;
+    transition-timing-function: ease-out;
+}
+
+.tutorial-message--hidden {
+    opacity: 0;
+}

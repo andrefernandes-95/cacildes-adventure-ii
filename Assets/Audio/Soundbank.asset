@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 620756eed9daa5943abeb3c9ea0d0e65, type: 3}
+  m_Name: Soundbank
+  m_EditorClassIdentifier: Assembly-CSharp::AF.Soundbank
+  MenuOpen: {fileID: 8300000, guid: 770366a12ed9b9c4daef2eb87e19ec02, type: 3}
+  MenuClose: {fileID: 8300000, guid: 770366a12ed9b9c4daef2eb87e19ec02, type: 3}
+  Prompt: {fileID: 8300000, guid: 71d1c066f87b3c44793e64ca9293dbad, type: 3}
+  DialogueContinue: {fileID: 8300000, guid: 71d1c066f87b3c44793e64ca9293dbad, type: 3}
+  TutorialAlert: {fileID: 8300000, guid: 06b39766d32e2a04e94b4febfef852ee, type: 3}
+  ButtonFocus: {fileID: 8300000, guid: 71d1c066f87b3c44793e64ca9293dbad, type: 3}
+  ButtonClick: {fileID: 8300000, guid: 58bb77058a81ea943bbe8ef343fd9902, type: 3}

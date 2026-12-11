@@ -1,0 +1,9 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Main.uss?fileID=7433441132597879392&amp;guid=d3ed60b6e0850e543b47e4405af87b93&amp;type=3#Main"/>
+    <Style src="project://database/Assets/UI/TutorialMessage.uss?fileID=7433441132597879392&amp;guid=dec718f345e49a24585f70d9d9ec4db7&amp;type=3#TutorialMessage"/>
+    <ui:VisualElement name="Root" class="tutorial-message" style="flex-grow: 1; align-items: center; padding-top: 32px; padding-right: 32px; padding-bottom: 32px; padding-left: 32px;">
+        <ui:VisualElement name="MessageBox" class="container" style="padding-top: 24px; padding-right: 64px; padding-bottom: 24px; padding-left: 64px;">
+            <ui:Label text="Label" name="TutorialMessage" class="title" style="font-size: 32px;"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

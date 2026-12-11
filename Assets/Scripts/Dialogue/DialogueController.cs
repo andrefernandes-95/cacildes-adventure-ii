@@ -12,10 +12,12 @@ namespace AF
         [Header("Components")]
         [SerializeField] PanelRenderer panelRenderer;
         [SerializeField] CursorManager cursorManager;
+        [SerializeField] Soundbank soundbank;
+        [SerializeField] InputActionReference interactInput;
 
         [Header("Data")]
         [SerializeField] CharacterData[] characters;
-
+        AudioSource audioSource;
         VisualElement root;
         Button dialogueButtonPanel;
 
@@ -33,9 +35,18 @@ namespace AF
             }
         }
 
+        void Awake()
+        {
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.volume = 0.5f;
+        }
+
         void OnEnable()
         {
             panelRenderer.RegisterUIReloadCallback(OnUIReload);
+
+            interactInput.action.performed += OnInteract;
         }
 
         void OnDisable()
@@ -45,6 +56,16 @@ namespace AF
             UnregisterDialogueButtonPanel();
 
             CloseDialogue();
+
+            interactInput.action.performed -= OnInteract;
+        }
+
+        void OnInteract(InputAction.CallbackContext ctx)
+        {
+            if (ctx.performed)
+            {
+                ContinueDialogue();
+            }
         }
 
         void UnregisterDialogueButtonPanel()
@@ -107,6 +128,9 @@ namespace AF
 
             story = new Story(inkFile.storyJson);
             root.style.display = DisplayStyle.Flex;
+
+            audioSource.PlayOneShot(soundbank.DialogueContinue);
+
             ContinueDialogue();
         }
 
@@ -166,6 +190,8 @@ namespace AF
 
             dialogueButtonPanel.Focus();
             cursorManager.ShowCursor();
+
+            audioSource.PlayOneShot(soundbank.DialogueContinue);
         }
 
         void CloseDialogue()

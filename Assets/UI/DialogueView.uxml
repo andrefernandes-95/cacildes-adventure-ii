@@ -5,7 +5,7 @@
         <ui:Button text="" name="DialogueButtonPanel" class="primary-button" style="font-size: 32px; margin-top: 0; margin-right: 0; margin-bottom: 0; margin-left: 0; backdrop-filter: blur(2); padding-right: 32px; padding-left: 32px;">
             <ui:Label text="Soldier:" name="CharacterText" picking-mode="Ignore" style="font-size: 24px; -unity-font-style: bold; color: rgb(217, 181, 75); text-shadow: 1px 1px 5px rgb(0, 0, 0); -unity-text-align: middle-left;"/>
             <ui:Label text="How are you doing today, kid?" name="DialogueText" picking-mode="Ignore" style="text-shadow: 1px 1px 5px rgb(0, 0, 0); -unity-text-align: middle-left;"/>
-            <ui:Label text="[ENTER] Continue" picking-mode="Ignore" name="Controls" style="-unity-font-style: normal; -unity-text-align: middle-right; font-size: 16px; text-shadow: 1px 1px 5px rgb(0, 0, 0);"/>
+            <ui:Label text="[E] Continue" picking-mode="Ignore" name="Controls" style="-unity-font-style: normal; -unity-text-align: middle-right; font-size: 16px; text-shadow: 1px 1px 5px rgb(0, 0, 0);"/>
         </ui:Button>
     </ui:VisualElement>
 </ui:UXML>
