@@ -13,6 +13,8 @@ namespace AF
         public AudioClip TutorialAlert;
         public AudioClip ButtonFocus;
         public AudioClip ButtonClick;
+        [Header("Pickups")]
+        public AudioClip Gold;
 
     }
 }

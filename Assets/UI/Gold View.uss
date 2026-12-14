@@ -1,0 +1,10 @@
+.gold-gained {
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-out;
+}
+
+.gold-gained--hidden {
+    opacity: 0;
+}

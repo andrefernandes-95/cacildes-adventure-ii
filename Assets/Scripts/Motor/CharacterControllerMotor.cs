@@ -14,6 +14,8 @@ namespace AF
         [SerializeField, Min(0.01f)] private float jumpHeight = 1f;
         [SerializeField] float gravity = -15f;
         [SerializeField, Min(0.01f)] float terminalVelocity = 53f; // Maximum descent velocity
+        [SerializeField] AudioData jumpSound;
+        AudioSource audioSource;
 
         [Header("Attack Rotation")]
         [SerializeField, Min(0f)] float attackTurnSpeed = 180f;
@@ -38,6 +40,9 @@ namespace AF
         void Awake()
         {
             characterController = GetComponent<CharacterController>();
+            audioSource = gameObject.AddComponent<AudioSource>();
+            audioSource.playOnAwake = false;
+            audioSource.spatialBlend = 1f;
         }
 
         public void Move(Vector2 moveInput, float cameraYaw, bool sprint, bool jumpPressed)
@@ -126,6 +131,8 @@ namespace AF
             if (grounded && jumpPressed)
             {
                 verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+
+                jumpSound.Play(audioSource);
             }
 
             verticalVelocity += gravity * deltaTime;

@@ -5,6 +5,7 @@ namespace AF
     public sealed class WeaponVisualModule : MonoBehaviour
     {
         [SerializeField] InventoryModule inventoryModule;
+        [SerializeField] MeleeWeaponCombatModule meleeWeaponCombatModule;
         [SerializeField] Transform handSocket;
 
         WeaponDefinition displayedWeapon;
@@ -25,7 +26,7 @@ namespace AF
 
         void Refresh()
         {
-            WeaponDefinition weapon = inventoryModule.Weapon;
+            WeaponDefinition weapon = meleeWeaponCombatModule.GetWeaponDefinition();
 
             if (weapon == displayedWeapon && weaponInstance != null)
             {

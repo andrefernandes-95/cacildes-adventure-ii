@@ -11,6 +11,9 @@ namespace AF
         [SerializeField] WeaponVisualModule weaponVisualModule;
         [SerializeField] Animator animator;
 
+        [Header("Unarmed")]
+        [SerializeField] WeaponDefinition unarmedWeapon;
+
         [Header("Combo")]
         [SerializeField, Min(0f)] float comboCooldown = 0.4f;
 
@@ -41,7 +44,7 @@ namespace AF
         {
             hashedAttacks.Clear();
 
-            WeaponDefinition weaponDefinition = inventoryModule.Weapon;
+            WeaponDefinition weaponDefinition = GetWeaponDefinition();
 
             if (weaponDefinition == null)
             {
@@ -85,7 +88,7 @@ namespace AF
             }
 
             // Start Attack
-            WeaponDefinition weapon = inventoryModule.Weapon;
+            WeaponDefinition weapon = GetWeaponDefinition();
 
             if (weapon == null || weapon.IsRange)
             {
@@ -96,6 +99,16 @@ namespace AF
 
             PlayAttack();
             return true;
+        }
+
+        public WeaponDefinition GetWeaponDefinition()
+        {
+            if (inventoryModule.Weapon != null)
+            {
+                return inventoryModule.Weapon;
+            }
+
+            return unarmedWeapon;
         }
 
         void PlayAttack()

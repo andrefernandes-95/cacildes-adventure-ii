@@ -27,11 +27,27 @@ namespace AF
 
         Story story;
 
+        float timeForNextInteraction;
+        float cooldownForNextInteraction = 0.25f;
+
         public bool IsOpen
         {
             get
             {
                 return story != null;
+            }
+        }
+
+        public bool IsAvailable
+        {
+            get
+            {
+                if (IsOpen)
+                {
+                    return false;
+                }
+
+                return Time.time >= timeForNextInteraction;
             }
         }
 
@@ -199,6 +215,8 @@ namespace AF
             story = null;
             root.style.display = DisplayStyle.None;
             cursorManager.HideCursor();
+
+            timeForNextInteraction = Time.time + cooldownForNextInteraction;
         }
 
         void OnDialogueFocusOut(FocusOutEvent evt)

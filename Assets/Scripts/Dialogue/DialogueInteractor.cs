@@ -26,7 +26,7 @@ namespace AF
                     return false;
                 }
 
-                if (dialogueController.IsOpen)
+                if (!dialogueController.IsAvailable)
                 {
                     return false;
                 }

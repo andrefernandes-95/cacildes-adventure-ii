@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ddc3d3f487810b54397faaa9d9ef3433, type: 3}
+  m_Name: Unarmed
+  m_EditorClassIdentifier: Assembly-CSharp::AF.WeaponDefinition
+  displayName: Unarmed
+  description: 
+  icon: {fileID: 0}
+  isRange: 0
+  useTwoHands: 0
+  damage: 10
+  equippedPrefab: {fileID: 4378815115743654, guid: c187a77645ebd56418f3ec8a9fb9d994, type: 3}
+  positionOffset: {x: 0, y: 0, z: 0}
+  rotationOffset: {x: 0, y: 0, z: 0}
+  attackAnimations:
+  - unarmed_main_light_attack_01
+  - unarmed_main_light_attack_02
+  trailEffect: {fileID: 0}
+  swing: {fileID: 8300000, guid: 973d0e73ef8c445448785aab136cabb3, type: 3}
+  hit: {fileID: 0}

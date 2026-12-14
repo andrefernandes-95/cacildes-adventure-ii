@@ -16,6 +16,7 @@ MonoBehaviour:
   MenuClose: {fileID: 8300000, guid: 770366a12ed9b9c4daef2eb87e19ec02, type: 3}
   Prompt: {fileID: 8300000, guid: 71d1c066f87b3c44793e64ca9293dbad, type: 3}
   DialogueContinue: {fileID: 8300000, guid: 71d1c066f87b3c44793e64ca9293dbad, type: 3}
-  TutorialAlert: {fileID: 8300000, guid: 06b39766d32e2a04e94b4febfef852ee, type: 3}
+  TutorialAlert: {fileID: 8300000, guid: 8fcbffb70a5e71744adcf12a7f5f8086, type: 3}
   ButtonFocus: {fileID: 8300000, guid: 71d1c066f87b3c44793e64ca9293dbad, type: 3}
-  ButtonClick: {fileID: 8300000, guid: 58bb77058a81ea943bbe8ef343fd9902, type: 3}
+  ButtonClick: {fileID: 8300000, guid: b5e4ca6ec24b4e04cb3d5e2566c03bf7, type: 3}
+  Gold: {fileID: 8300000, guid: c549b605a5600864c8cbad4fb4414634, type: 3}

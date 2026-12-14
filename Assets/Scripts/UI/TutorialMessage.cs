@@ -61,6 +61,7 @@ namespace AF
             }
 
             root.AddToClassList("tutorial-message--hidden");
+            audioSource.PlayOneShot(soundbank.MenuClose);
         }
     }
 }
