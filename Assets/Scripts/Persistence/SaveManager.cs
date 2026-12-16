@@ -12,6 +12,8 @@ namespace AF
         SaveSession saveSession;
         bool isLoadingScene;
 
+        public event Action SceneReady;
+
         public static SaveManager Instance
         {
             get;
@@ -124,6 +126,7 @@ namespace AF
             try
             {
                 saveSession.RestoreScene(loadedScene);
+                SceneReady?.Invoke();
             }
             catch (Exception exception)
             {

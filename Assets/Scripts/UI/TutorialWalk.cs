@@ -5,6 +5,7 @@ namespace AF
 {
     public sealed class TutorialWalk : MonoBehaviour
     {
+        [SerializeField] TutorialProgress tutorialProgress;
         [SerializeField] TutorialMessage tutorialMessage;
         [TextArea][SerializeField] string message;
         [SerializeField, Min(0f)] float delay = 0.5f;
@@ -14,7 +15,7 @@ namespace AF
 
         void OnTriggerEnter(Collider other)
         {
-            if (other.CompareTag("Player") && !hasShown)
+            if (other.CompareTag("Player") && !hasShown && !tutorialProgress.IsCompleted)
             {
                 hasShown = true;
                 StartCoroutine(ShowTutorial());
@@ -37,6 +38,7 @@ namespace AF
             {
                 hasHidden = true;
                 tutorialMessage.Hide();
+                tutorialProgress.Complete();
             }
         }
     }

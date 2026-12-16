@@ -47,7 +47,7 @@ namespace AF
 
         public string GetPromptText()
         {
-            return "E) Talk";
+            return "[E] Talk";
         }
 
         public bool TryInteract(GameObject actor)
