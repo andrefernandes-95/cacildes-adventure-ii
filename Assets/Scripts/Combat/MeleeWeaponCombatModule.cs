@@ -10,6 +10,7 @@ namespace AF
         [SerializeField] InventoryModule inventoryModule;
         [SerializeField] WeaponVisualModule weaponVisualModule;
         [SerializeField] Animator animator;
+        [SerializeField] PushModule pushModule;
 
         [Header("Unarmed")]
         [SerializeField] WeaponDefinition unarmedWeapon;
@@ -70,6 +71,11 @@ namespace AF
         public bool TryAttack()
         {
             if (Time.time < nextAttackTime || (IsAttacking && IsLastAttack))
+            {
+                return false;
+            }
+
+            if (pushModule.IsGrabbing)
             {
                 return false;
             }

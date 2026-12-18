@@ -165,5 +165,27 @@ namespace AF
             transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, attackTurnSpeed * deltaTime);
         }
 
+        public Vector3 ApplyPushMovement(Vector3 displacement)
+        {
+            Vector3 startPosition = transform.position;
+            if (!characterController.enabled)
+            {
+                return Vector3.zero;
+            }
+
+            horizontalVelocity = Vector3.zero;
+            displacement.y = 0f;
+
+            ApplyMovement(displacement, false, Time.deltaTime);
+
+            requestedMove = Vector2.zero;
+            requestedSprint = false;
+            requestedJump = false;
+
+            Vector3 actualMovement = transform.position - startPosition;
+            actualMovement.y = 0;
+            return actualMovement;
+        }
+
     }
 }

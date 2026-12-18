@@ -5,10 +5,16 @@ namespace AF
     [RequireComponent(typeof(CharacterController))]
     public sealed class CharacterPush : MonoBehaviour
     {
+        [SerializeField] PushModule pushModule;
         [SerializeField, Min(0f)] float pushSpeed = 2f;
 
         void OnControllerColliderHit(ControllerColliderHit hit)
         {
+            if (pushModule != null && pushModule.IsGrabbing)
+            {
+                return;
+            }
+
             Rigidbody body = hit.collider.attachedRigidbody;
             if (body == null)
             {

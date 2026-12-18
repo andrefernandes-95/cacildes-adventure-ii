@@ -8,6 +8,9 @@ namespace AF
         [Header("Dependencies")]
         [SerializeField] MenuController menuController;
 
+        [Header("Optional")]
+        [SerializeField] PushModule pushModule;
+
         [Header("Input")]
         [SerializeField] InputActionReference interactAction;
 
@@ -66,6 +69,18 @@ namespace AF
             if (menuController.IsGameplayInputBlocked)
             {
                 CurrentTarget = null;
+                return;
+            }
+
+            if (pushModule != null && pushModule.IsGrabbing)
+            {
+                CurrentTarget = null;
+
+                if (interact.WasPressedThisFrame())
+                {
+                    pushModule.Release();
+                }
+
                 return;
             }
 

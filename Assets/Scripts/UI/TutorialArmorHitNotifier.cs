@@ -12,6 +12,7 @@ namespace AF
             foreach (HealthModule healthModule in armors)
             {
                 healthModule.onHit += OnHit;
+                healthModule.onDeath += OnDeath;
             }
         }
 
@@ -21,10 +22,15 @@ namespace AF
             foreach (HealthModule healthModule in armors)
             {
                 healthModule.onHit -= OnHit;
+                healthModule.onDeath -= OnDeath;
             }
         }
 
         void OnHit(Vector3 _)
+        {
+            tutorialTrigger.CompleteTutorial();
+        }
+        void OnDeath()
         {
             tutorialTrigger.CompleteTutorial();
         }

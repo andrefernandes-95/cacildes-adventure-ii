@@ -28,6 +28,14 @@ namespace AF
             healthModule.onDeath -= OnDeath;
         }
 
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("Player") && other.TryGetComponent(out DodgeModule dodgeModule) && dodgeModule.IsDodging)
+            {
+                OnDeath();
+            }
+        }
+
         void OnDeath()
         {
 

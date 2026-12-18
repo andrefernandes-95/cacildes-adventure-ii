@@ -8,6 +8,7 @@ namespace AF
         [SerializeField] MeleeWeaponCombatModule meleeCombatModule;
         [SerializeField] WeaponVisualModule weaponVisualModule;
         [SerializeField] Animator animator;
+        [SerializeField] PushModule pushModule;
 
         bool useRootMotion = false;
 
@@ -20,6 +21,13 @@ namespace AF
 
         void OnAnimatorMove()
         {
+            if (pushModule != null && pushModule.IsGrabbing)
+            {
+                Vector3 blockMovement = pushModule.GetBlockDisplacement();
+                characterControllerMotor.ApplyPushMovement(blockMovement);
+                return;
+            }
+
             characterControllerMotor.ApplyFrameMovement(animator.deltaPosition, useRootMotion);
         }
 

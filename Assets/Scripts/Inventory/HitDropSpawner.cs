@@ -35,6 +35,13 @@ namespace AF
             healthModule.onHit -= SpawnDrop;
         }
 
+        void OnTriggerEnter(Collider other)
+        {
+            if (other.CompareTag("Player") && other.TryGetComponent(out DodgeModule dodgeModule) && dodgeModule.IsDodging)
+            {
+                SpawnDrop(other.transform.position);
+            }
+        }
         void SpawnDrop(Vector3 hitPosition)
         {
             if (dropsSpawned >= maxDrops)
