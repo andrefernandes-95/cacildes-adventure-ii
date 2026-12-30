@@ -62,5 +62,20 @@ namespace AF
             Current = value;
             onChange?.Invoke();
         }
+
+        public void Heal(float amount)
+        {
+            if (IsDead)
+            {
+                return;
+            }
+
+            if (amount <= 0)
+            {
+                return;
+            }
+
+            SetCurrentHealth(Mathf.Min(Current + amount, MaxHealth));
+        }
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace AF
 {
@@ -18,6 +19,9 @@ namespace AF
     {
         public string scenePath;
         public List<SceneSaveData> scenes = new();
+        public List<SavedItem> inventory = new();
+        public string equippedWeaponId;
+        public string[] favoriteIds;
     }
 
     [Serializable]
@@ -25,6 +29,7 @@ namespace AF
     {
         public string scenePath;
         public List<EntitySaveData> entities = new();
+        public List<SavedDrop> drops = new();
     }
 
     [Serializable]
@@ -39,5 +44,21 @@ namespace AF
     {
         public string key;
         public string state;
+    }
+
+    [Serializable]
+    public sealed class SavedItem
+    {
+        public string itemId;
+        public int quantity;
+    }
+
+    [Serializable]
+    public sealed class SavedDrop
+    {
+        public string itemId;
+        public int quantity;
+        public Vector3 position;
+        public Quaternion rotation;
     }
 }

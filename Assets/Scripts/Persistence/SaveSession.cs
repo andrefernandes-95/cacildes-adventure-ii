@@ -33,6 +33,12 @@ namespace AF
 
         public void CaptureScene(Scene scene)
         {
+            InventoryModule inventoryModule = FindInventory(scene);
+            if (inventoryModule != null)
+            {
+                inventoryModule.CaptureInventory(data);
+            }
+
             SceneSaveData capturedScene = SceneSaveCapture.Capture(scene);
 
             for (int i = 0; i < data.scenes.Count; i++)
@@ -51,6 +57,12 @@ namespace AF
 
         public void RestoreScene(Scene scene)
         {
+            InventoryModule inventoryModule = FindInventory(scene);
+            if (inventoryModule != null)
+            {
+                inventoryModule.RestoreInventory(data);
+            }
+
             foreach (SceneSaveData savedScene in data.scenes)
             {
                 if (savedScene.scenePath != scene.path)
@@ -59,6 +71,25 @@ namespace AF
                 }
 
                 SceneSaveRestore.Restore(scene, savedScene);
+
+                if (inventoryModule == null || savedScene.drops == null)
+                {
+                    return;
+                }
+
+                foreach (SavedDrop drop in savedScene.drops)
+                {
+                    ItemDefinition item = inventoryModule.FindItem(drop.itemId);
+
+                    if (item == null || item.DropPrefab == null)
+                    {
+                        continue;
+                    }
+
+                    ItemPickup pickup = Object.Instantiate(item.DropPrefab, drop.position, drop.rotation);
+                    pickup.InitializeDrop(drop.quantity);
+                }
+
                 return;
             }
         }
@@ -96,6 +127,20 @@ namespace AF
             }
 
             data = loadedData;
+        }
+
+        static InventoryModule FindInventory(Scene scene)
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                InventoryModule inventoryModule = root.GetComponentInChildren<InventoryModule>(true);
+                if (inventoryModule != null && inventoryModule.CompareTag("Player"))
+                {
+                    return inventoryModule;
+                }
+            }
+
+            return null;
         }
     }
 }

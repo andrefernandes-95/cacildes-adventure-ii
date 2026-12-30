@@ -28,6 +28,26 @@ namespace AF
 
             foreach (GameObject root in roots)
             {
+                foreach (ItemPickup pickup in root.GetComponentsInChildren<ItemPickup>())
+                {
+                    if (!pickup.IsDrop)
+                    {
+                        continue;
+                    }
+
+                    if (!pickup.CanInteract)
+                    {
+                        continue;
+                    }
+
+                    SavedDrop drop = new();
+                    drop.itemId = pickup.Item.SaveId;
+                    drop.quantity = pickup.Quantity;
+                    drop.position = pickup.transform.position;
+                    drop.rotation = pickup.transform.rotation;
+                    sceneSaveData.drops.Add(drop);
+                }
+
                 SaveableEntity[] entities = root.GetComponentsInChildren<SaveableEntity>(true);
 
                 foreach (SaveableEntity entity in entities)

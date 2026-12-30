@@ -27,11 +27,17 @@
                     <ui:Button text="Iron Sword" name="Item" class="primary-button"/>
                     <ui:Button text="Iron Sword" name="Item" class="primary-button"/>
                 </ui:ScrollView>
-                <ui:VisualElement name="ItemDescription" class="container" style="flex-direction: row; align-items: center; padding-top: 32px; padding-right: 32px; padding-bottom: 32px; padding-left: 32px;">
-                    <ui:VisualElement name="ItemIcon" style="width: 75px; height: 75px; background-image: none;"/>
-                    <ui:VisualElement name="ItemDescriptionContainer" style="flex-grow: 1; flex-direction: row; justify-content: space-between;">
-                        <ui:Label text="Iron Sword" name="ItemName" class="title"/>
+                <ui:VisualElement name="ItemDescription" class="container">
+                    <ui:VisualElement name="ItemInfo" style="flex-direction: row; padding-top: 16px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px;">
+                        <ui:VisualElement name="ItemIconAndName" style="flex-grow: 1; flex-direction: row; align-self: center; align-items: center;">
+                            <ui:VisualElement name="ItemIcon" style="width: 75px; height: 75px; background-image: none;"/>
+                            <ui:Label text="Iron Sword" name="ItemName" class="title"/>
+                        </ui:VisualElement>
                         <ui:Label text="+20 Physical Damage" name="ItemDescription" class="title" style="-unity-font-style: normal;"/>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="ItemActions" style="flex-direction: row; justify-content: flex-end;">
+                        <ui:Button text="Equip" name="EquipItemButton" class="primary-button" style="align-self: flex-end;"/>
+                        <ui:Button text="Drop" name="DropItemButton" class="primary-button" style="align-self: flex-end;"/>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>

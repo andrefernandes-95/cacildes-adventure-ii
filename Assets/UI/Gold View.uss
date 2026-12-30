@@ -8,3 +8,5 @@
 .gold-gained--hidden {
     opacity: 0;
 }
+
+

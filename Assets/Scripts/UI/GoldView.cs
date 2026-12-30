@@ -69,7 +69,7 @@ namespace AF
             goldText.text = displayedGold.ToString();
 
             goldBox = root.Q<VisualElement>("GoldBox");
-            goldBox.AddToClassList("gold-gained--hidden");
+            goldBox.AddToClassList("hide");
         }
 
         void OnGoldChanged(int currentGold)
@@ -107,8 +107,7 @@ namespace AF
             goldText.text = displayedGold.ToString();
             goldGainedText.text = $"+{remainingGold}";
 
-            goldBox.RemoveFromClassList("gold-gained--hidden");
-
+            goldBox.RemoveFromClassList("hide");
 
             yield return new WaitForSecondsRealtime(0.5f);
 
@@ -132,7 +131,7 @@ namespace AF
 
             yield return new WaitForSecondsRealtime(0.5f);
 
-            goldBox.AddToClassList("gold-gained--hidden");
+            goldBox.AddToClassList("hide");
             countRoutine = null;
         }
 

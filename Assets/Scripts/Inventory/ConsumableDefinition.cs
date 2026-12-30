@@ -5,10 +5,30 @@ namespace AF
     [CreateAssetMenu(fileName = "New Consumable", menuName = "AF/Items/Consumable")]
     public sealed class ConsumableDefinition : ItemDefinition
     {
-        [Header("Resource Recovery")]
-        [SerializeField, Min(0f)] float restoreHealth;
+        [SerializeField] ConsumableEffect[] effects;
 
-        public float RestoreHealth => restoreHealth;
+        public bool TryUse(GameObject target)
+        {
+            if (effects == null || effects.Length == 0)
+            {
+                return false;
+            }
 
+            bool hasApplied = false;
+            foreach (ConsumableEffect effect in effects)
+            {
+                if (effect == null)
+                {
+                    continue;
+                }
+
+                if (effect.TryApply(target))
+                {
+                    hasApplied = true;
+                }
+
+            }
+            return hasApplied;
+        }
     }
 }

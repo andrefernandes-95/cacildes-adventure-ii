@@ -29,6 +29,9 @@ namespace AF
         private Button selectedTab;
         private Button selectedItemButton;
 
+        private Button equipItemButton;
+        private Button dropItemButton;
+
         private readonly List<Action> unbindActions = new();
 
         const string IS_SELECTED = "is-selected";
@@ -68,6 +71,15 @@ namespace AF
             }
 
             ShowCategory(ItemCategory.Weapon);
+
+            equipItemButton = root.Q<Button>("EquipItemButton");
+            equipItemButton.clicked += EquipSelectedItem;
+            equipItemButton.style.display = DisplayStyle.None;
+
+            dropItemButton = root.Q<Button>("DropItemButton");
+            dropItemButton.clicked += DropSelectedItem;
+            dropItemButton.SetEnabled(false);
+            equipItemButton.style.display = DisplayStyle.None;
         }
 
         void BindCategory(VisualElement root, string buttonName, ItemCategory category)
@@ -127,6 +139,16 @@ namespace AF
             selectedItemButton = null;
             itemName.text = "No item selected";
             itemDescription.text = "";
+
+            if (equipItemButton != null)
+            {
+                equipItemButton.style.display = DisplayStyle.None;
+            }
+
+            if (dropItemButton != null)
+            {
+                dropItemButton.style.display = DisplayStyle.None;
+            }
         }
 
         public void Unbind()
@@ -152,6 +174,18 @@ namespace AF
 
             selectedTab = null;
             selectedItemButton = null;
+
+            if (dropItemButton != null)
+            {
+                dropItemButton.clicked -= DropSelectedItem;
+                dropItemButton = null;
+            }
+
+            if (equipItemButton != null)
+            {
+                equipItemButton.clicked -= EquipSelectedItem;
+                equipItemButton = null;
+            }
         }
 
         void OnInventoryChanged()
@@ -304,6 +338,17 @@ namespace AF
             {
                 itemDescription.text += $"\nDamage: {weapon.Damage}";
             }
+
+            if (item is WeaponDefinition)
+            {
+                equipItemButton.style.display = DisplayStyle.Flex;
+            }
+            else
+            {
+                equipItemButton.style.display = DisplayStyle.None;
+            }
+
+            dropItemButton.style.display = DisplayStyle.Flex;
         }
 
         bool ActivateItem(ItemDefinition item)
@@ -321,6 +366,30 @@ namespace AF
                 AccessoryDefinition accessoryDefinition => inventoryModule.EquipAccessory(accessoryDefinition, currentCategory == ItemCategory.Accessory ? 1 : 0),
                 _ => false
             };
+        }
+
+        void DropSelectedItem()
+        {
+            if (selectedItem == null || favoriteSlot >= 0)
+            {
+                return;
+            }
+
+            if (!inventoryModule.TryDrop(selectedItem))
+            {
+                itemDescription.text = "Unequip this item before dropping it";
+                return;
+            }
+        }
+
+        void EquipSelectedItem()
+        {
+            if (selectedItem == null)
+            {
+                return;
+            }
+
+            ActivateItem(selectedItem);
         }
     }
 }

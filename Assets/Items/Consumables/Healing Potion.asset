@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Healing Potion
   m_EditorClassIdentifier: Assembly-CSharp::AF.ConsumableDefinition
   displayName: Healing Potion
-  description: 
-  icon: {fileID: 0}
-  restoreHealth: 100
+  description: A friend in need in hard times, it will restore some of your health back.
+  icon: {fileID: 21300000, guid: e028869b68271164f9c2ceea6875b41f, type: 3}
+  effects:
+  - {fileID: 11400000, guid: 9875b2d6d4a6c654a9594b221cf0444d, type: 2}

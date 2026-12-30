@@ -66,7 +66,21 @@ namespace AF
                     }
                     break;
                 case ConsumableDefinition consumableDefinition:
+                    UseConsumable(consumableDefinition);
                     break;
+            }
+        }
+
+        void UseConsumable(ConsumableDefinition consumableDefinition)
+        {
+            if (!inventoryModule.HasItem(consumableDefinition))
+            {
+                return;
+            }
+
+            if (consumableDefinition.TryUse(gameObject))
+            {
+                inventoryModule.RemoveItem(consumableDefinition);
             }
         }
     }

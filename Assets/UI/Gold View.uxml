@@ -1,8 +1,8 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UI/Main.uss?fileID=7433441132597879392&amp;guid=d3ed60b6e0850e543b47e4405af87b93&amp;type=3#Main"/>
-    <Style src="project://database/Assets/UI/Gold%20View.uss?fileID=7433441132597879392&amp;guid=ec37ec4511173b84c8219b43183c27bd&amp;type=3#Gold View"/>
+    <Style src="project://database/Assets/UI/ShowHide.uss?fileID=7433441132597879392&amp;guid=ec37ec4511173b84c8219b43183c27bd&amp;type=3#ShowHide"/>
     <ui:VisualElement name="Root" picking-mode="Ignore" style="flex-grow: 1; align-items: flex-end; padding-top: 32px; padding-right: 32px; padding-bottom: 32px; padding-left: 32px; justify-content: flex-end;">
-        <ui:VisualElement name="GoldBox" picking-mode="Ignore" class="container gold-gained" style="padding-top: 24px; padding-right: 48px; padding-bottom: 24px; padding-left: 48px; align-items: flex-end;">
+        <ui:VisualElement name="GoldBox" picking-mode="Ignore" class="container show" style="padding-top: 24px; padding-right: 48px; padding-bottom: 24px; padding-left: 48px; align-items: flex-end;">
             <ui:Label text="Label" name="GoldGainedText" picking-mode="Ignore" class="title" style="font-size: 36px; white-space: normal; color: rgb(255, 216, 28); -unity-font-style: bold;"/>
             <ui:Label text="Label" name="GoldText" picking-mode="Ignore" class="title" style="font-size: 48px; white-space: normal;"/>
         </ui:VisualElement>

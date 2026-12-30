@@ -1,11 +1,15 @@
 using System;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace AF
 {
     public sealed class InventoryModule : MonoBehaviour
     {
+        [Header("Item Catalog")]
+        [SerializeField] ItemDefinition[] itemCatalog;
+
         public const int favoriteSlotCount = 8;
         public int FavoriteSlotCount => favoriteSlotCount;
 
@@ -19,6 +23,8 @@ namespace AF
 
         public IReadOnlyDictionary<ItemDefinition, int> Inventory => inventory;
         public IReadOnlyCollection<SpellDefinition> KnownSpells => knownSpells;
+
+        public event Action<ItemDefinition, int> OnItemAdded;
 
         public WeaponDefinition Weapon
         {
@@ -90,6 +96,7 @@ namespace AF
             }
 
             Changed?.Invoke();
+            OnItemAdded?.Invoke(item, quantity);
             return true;
         }
 
@@ -115,6 +122,15 @@ namespace AF
             if (remaining == 0)
             {
                 inventory.Remove(item);
+
+                // Clear favorites if removing the last item of its kind
+                for (int i = 0; i < favorites.Length; i++)
+                {
+                    if (favorites[i] == item)
+                    {
+                        favorites[i] = null;
+                    }
+                }
             }
             else
             {
@@ -375,6 +391,133 @@ namespace AF
         static bool IsValidFavoriteSlot(int slot)
         {
             return slot >= 0 && slot < favoriteSlotCount;
+        }
+
+        public bool TryDrop(ItemDefinition item)
+        {
+            if (item == null)
+            {
+                return false;
+            }
+
+            if (item.DropPrefab == null)
+            {
+                return false;
+            }
+
+            ItemPickup prefab = item.DropPrefab;
+
+            if (prefab.Item != item)
+            {
+                return false;
+            }
+
+            if (!prefab.gameObject.activeSelf)
+            {
+                return false;
+            }
+
+            Vector3 position = transform.position + transform.forward * 0.9f + Vector3.up * 0.8f;
+            ItemPickup drop = Instantiate(prefab, position, transform.rotation);
+            drop.InitializeDrop(1);
+
+            if (!RemoveItem(item))
+            {
+                drop.gameObject.SetActive(false);
+                Destroy(drop.gameObject);
+                return false;
+            }
+
+            return true;
+        }
+
+        public ItemDefinition FindItem(string id)
+        {
+            if (string.IsNullOrWhiteSpace(id))
+            {
+                return null;
+            }
+
+            foreach (ItemDefinition itemDefinition in itemCatalog)
+            {
+                if (itemDefinition != null && itemDefinition.SaveId.Equals(id))
+                {
+                    return itemDefinition;
+                }
+            }
+
+            Debug.LogWarning($"Unknown item id: {id}");
+
+            return null;
+        }
+
+        public void CaptureInventory(SaveData data)
+        {
+            data.inventory.Clear();
+
+            foreach (var entry in inventory)
+            {
+                ItemDefinition item = entry.Key;
+
+                if (FindItem(item.SaveId) != item)
+                {
+                    Debug.LogWarning($"Invalid save ID for {item.name}");
+                    continue;
+                }
+
+                SavedItem savedItem = new();
+                savedItem.itemId = item.SaveId;
+                savedItem.quantity = entry.Value;
+                data.inventory.Add(savedItem);
+            }
+
+            data.equippedWeaponId = Weapon?.SaveId;
+            data.favoriteIds = new string[favorites.Length];
+            for (int i = 0; i < favorites.Length; i++)
+            {
+                data.favoriteIds[i] = favorites[i]?.SaveId;
+            }
+        }
+
+        public void RestoreInventory(SaveData data)
+        {
+            Dictionary<ItemDefinition, int> restored = new();
+
+            foreach (SavedItem savedItem in data.inventory)
+            {
+                ItemDefinition item = FindItem(savedItem.itemId);
+
+                if (item == null || savedItem.quantity <= 0)
+                {
+                    continue;
+                }
+
+                restored.Add(item, savedItem.quantity);
+            }
+
+            WeaponDefinition weaponDefinition = FindItem(data.equippedWeaponId) as WeaponDefinition;
+
+            ItemDefinition[] restoredFavorites = new ItemDefinition[favorites.Length];
+            int count = Mathf.Min(favorites.Length, data.favoriteIds.Length);
+            for (int i = 0; i < count; i++)
+            {
+                ItemDefinition item = FindItem(data.favoriteIds[i]);
+
+                if (item != null && restored.ContainsKey(item))
+                {
+                    restoredFavorites[i] = item;
+                }
+            }
+
+            inventory.Clear();
+            foreach (var entry in restored)
+            {
+                inventory.Add(entry.Key, entry.Value);
+            }
+
+            Weapon = weaponDefinition;
+            Array.Copy(restoredFavorites, favorites, favorites.Length);
+            Changed?.Invoke();
         }
     }
 }

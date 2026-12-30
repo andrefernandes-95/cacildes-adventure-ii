@@ -1,0 +1,13 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UI/Main.uss?fileID=7433441132597879392&amp;guid=d3ed60b6e0850e543b47e4405af87b93&amp;type=3#Main"/>
+    <Style src="project://database/Assets/UI/ShowHide.uss?fileID=7433441132597879392&amp;guid=ec37ec4511173b84c8219b43183c27bd&amp;type=3#ShowHide"/>
+    <ui:VisualElement name="Root" picking-mode="Ignore" style="flex-grow: 1; align-items: center; padding-top: 32px; padding-right: 32px; padding-bottom: 32px; padding-left: 32px; justify-content: center;">
+        <ui:VisualElement name="ItemBox" picking-mode="Ignore" class="container show" style="padding-top: 24px; padding-right: 48px; padding-bottom: 24px; padding-left: 48px; align-items: center;">
+            <ui:Label text="Found" name="FoundText" picking-mode="Ignore" class="title" style="white-space: normal; color: rgb(255, 216, 28); -unity-font-style: bold;"/>
+            <ui:VisualElement name="ItemList" style="flex-grow: 1;">
+                <ui:Label text="asdasdasdasdasd"/>
+                <ui:Label text="Label"/>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
