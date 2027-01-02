@@ -39,5 +39,15 @@ namespace AF
             goldWallet.Add(amount);
             Destroy(gameObject);
         }
+
+        public void Initialize(int value)
+        {
+            amount = value;
+        }
+
+        void OnTriggerStay(Collider other)
+        {
+            OnTriggerEnter(other);
+        }
     }
 }

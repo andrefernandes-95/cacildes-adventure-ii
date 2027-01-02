@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,6 +16,8 @@ namespace AF
         AITag ownerTag;
 
         AudioSource audioSource;
+
+        public event Action OnHitboxOpen;
 
         void Awake()
         {
@@ -42,6 +45,7 @@ namespace AF
 
             isOpen = true;
             collider.enabled = true;
+            OnHitboxOpen?.Invoke();
         }
 
         public void Close()

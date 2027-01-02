@@ -18,6 +18,7 @@ namespace AF
 
         // Events
         public event Action<HealthModule> OnVisibleTarget;
+        public event Action<HealthModule> OnTargetSpotted;
 
         float nextScanTime;
 
@@ -105,12 +106,21 @@ namespace AF
                 nearestTarget = target;
             }
 
+            HealthModule previousTarget = VisibleTarget;
             VisibleTarget = nearestTarget;
 
-            if (nearestTarget != null)
+            if (nearestTarget == null)
             {
-                OnVisibleTarget?.Invoke(nearestTarget);
+                return;
             }
+
+            if (nearestTarget != previousTarget)
+            {
+                OnTargetSpotted?.Invoke(nearestTarget);
+            }
+
+            OnVisibleTarget?.Invoke(nearestTarget);
+
         }
 
         void OnDeath()

@@ -15,8 +15,8 @@ MonoBehaviour:
   displayName: Rolling Pin
   description: 
   icon: {fileID: 21300000, guid: 85395fe93a5a4ef4984a868243da2d91, type: 3}
-  saveId: 
-  dropPrefab: {fileID: 0}
+  saveId: rolling-pin
+  dropPrefab: {fileID: 1257544987944909919, guid: 89a2764ae05a39a4f8de01a697a6c9c9, type: 3}
   isRange: 0
   useTwoHands: 0
   damage: 10
